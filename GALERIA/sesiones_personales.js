@@ -3,7 +3,6 @@ const tipoGaleria = "fotos";
 const galeriaActual = [
 
     "../FOTOSVIDEOS/sesiones_personales/sesiones_personales-01.jpg",
-    "../FOTOSVIDEOS/sesiones_personales/sesiones_personales-02.jpg",
     "../FOTOSVIDEOS/sesiones_personales/sesiones_personales-03.jpg",
     "../FOTOSVIDEOS/sesiones_personales/sesiones_personales-04.jpg",
     "../FOTOSVIDEOS/sesiones_personales/sesiones_personales-05.jpg",

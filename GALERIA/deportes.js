@@ -26,11 +26,11 @@ const galeriaActual = [
     "../FOTOSVIDEOS/deportes/deportes-21.jpg",
     "../FOTOSVIDEOS/deportes/deportes-22.jpg",
     "../FOTOSVIDEOS/deportes/deportes-23.jpg",
-    "../FOTOSVIDEOS/deportes/deportes-24.JPG",
-    "../FOTOSVIDEOS/deportes/deportes-25.JPG",
-    "../FOTOSVIDEOS/deportes/deportes-26.JPG",
-    "../FOTOSVIDEOS/deportes/deportes-27.JPG",
-    "../FOTOSVIDEOS/deportes/deportes-28.JPG"
+    "../FOTOSVIDEOS/deportes/deportes-24.jpg",
+    "../FOTOSVIDEOS/deportes/deportes-25.jpg",
+    "../FOTOSVIDEOS/deportes/deportes-26.jpg",
+    "../FOTOSVIDEOS/deportes/deportes-27.jpg",
+    "../FOTOSVIDEOS/deportes/deportes-28.jpg"
     
 ];
 

@@ -37,7 +37,7 @@ const galeriaActual = [
       "../FOTOSVIDEOS/paisajes/paisajes-33.jpg",
       "../FOTOSVIDEOS/paisajes/paisajes-34.jpg",
       "../FOTOSVIDEOS/paisajes/paisajes-35.jpg",
-      "../FOTOSVIDEOS/paisajes/paisajes-36.JPG",
+      "../FOTOSVIDEOS/paisajes/paisajes-36.PNG",
       "../FOTOSVIDEOS/paisajes/paisajes-37.jpg",
       "../FOTOSVIDEOS/paisajes/paisajes-38.JPG",
       "../FOTOSVIDEOS/paisajes/paisajes-39.jpg",
@@ -52,6 +52,5 @@ const galeriaActual = [
       "../FOTOSVIDEOS/paisajes/paisajes-48.jpg",
       "../FOTOSVIDEOS/paisajes/paisajes-49.jpg",
       "../FOTOSVIDEOS/paisajes/paisajes-50.jpg",
-    "../FOTOSVIDEOS/miarte/miarte-51.jpg"
 
 ];

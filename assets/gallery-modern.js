@@ -1,5 +1,9 @@
 const CONFIG = window.GALLERY_CONFIG || {};
-let images = Array.isArray(window.galeriaActual) ? window.galeriaActual.slice() : [];
+let images = [];
+try {
+  if (Array.isArray(window.galeriaActual)) images = window.galeriaActual.slice();
+  else if (typeof galeriaActual !== "undefined" && Array.isArray(galeriaActual)) images = galeriaActual.slice();
+} catch (_) {}
 const gallery = document.getElementById('galleryGrid');
 const modal = document.getElementById('lightbox');
 const mainImg = document.getElementById('lbImage');

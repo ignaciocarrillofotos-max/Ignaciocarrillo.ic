@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Panel de edición | IG-C</title>
+  <link rel="stylesheet" href="assets/modern.css">
+</head>
+<body class="admin-shell">
+  <header class="admin-header">
+    <div class="container">
+      <div>
+        <div class="eyebrow">IG-C / Administración</div>
+        <h1 style="font-size:28px;margin:4px 0">Editar sitio</h1>
+      </div>
+      <a class="admin-btn" href="index.html">← Volver al sitio</a>
+    </div>
+  </header>
+  <main class="admin-layout container">
+    <div class="admin-main">
+      <section class="admin-card">
+        <h2>Edición visual</h2>
+        <p class="admin-hint">Abre la web en modo edición, modifica textos directamente y cambia imágenes haciendo clic sobre ellas.</p>
+        <div class="admin-actions" style="margin-top:18px">
+          <a class="admin-btn primary" href="index.html?edit=1">Abrir editor visual</a>
+          <button class="admin-btn" id="importJson" type="button">Importar JSON</button>
+          <button class="admin-btn" id="exportJson" type="button">Exportar cambios</button>
+        </div>
+        <input id="jsonFile" type="file" accept="application/json" hidden>
+      </section>
+      <section class="admin-card">
+        <h3>Cómo publicar los cambios</h3>
+        <p class="admin-hint">Los cambios se guardan de forma local en este navegador. Tras exportar el JSON, súbelo al repositorio y reemplaza las imágenes modificadas en <code>FOTOSVIDEOS</code>. El archivo JSON permite conservar y transferir los textos entre dispositivos.</p>
+      </section>
+    </div>
+    <aside class="admin-side">
+      <section class="admin-card">
+        <h3>Estado</h3>
+        <p class="admin-hint" id="statusText">Comprobando cambios locales…</p>
+      </section>
+    </aside>
+  </main>
+  <script>
+    const key="igc-site-edits";
+    const status=document.getElementById("statusText");
+    let saved=null;
+    try { saved=JSON.parse(localStorage.getItem(key)||"null"); } catch (_) {}
+    status.textContent=saved ? "Hay cambios locales guardados." : "No hay cambios locales.";
+    document.getElementById("exportJson").addEventListener("click",()=>{
+      const data=localStorage.getItem(key)||"{}";
+      const blob=new Blob([data],{type:"application/json"});
+      const link=document.createElement("a");
+      link.href=URL.createObjectURL(blob); link.download="igc-site-content.json"; link.click();
+      URL.revokeObjectURL(link.href);
+    });
+    document.getElementById("importJson").addEventListener("click",()=>document.getElementById("jsonFile").click());
+    document.getElementById("jsonFile").addEventListener("change",()=>{
+      const file=document.getElementById("jsonFile").files[0];
+      if(!file)return;
+      const reader=new FileReader();
+      reader.onload=()=>{try{const data=JSON.parse(String(reader.result));localStorage.setItem(key,JSON.stringify(data));status.textContent="JSON importado. Abre el editor visual.";toast("JSON importado");}catch(_){toast("El JSON no es válido");}};
+      reader.readAsText(file);
+    });
+    function toast(message){status.textContent=message;}
+  </script>
+</body>
+</html>

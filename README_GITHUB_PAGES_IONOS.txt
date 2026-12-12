@@ -15,3 +15,8 @@ Settings → Pages → Deploy from a branch → `main` → `/ (root)`.
 
 ## IONOS
 El dominio debe apuntar a GitHub Pages y GitHub Pages debe tener configurado el dominio personalizado `ignaciocarrillo.es`.
+
+## Panel de edición
+- Accede a `admin.html` desde el pie del sitio o directamente a `/admin.html`.
+- Usa "Abrir editor visual" para editar textos y cambiar imágenes sobre la propia web.
+- Los cambios se guardan en el navegador. Usa "Exportar cambios" para conservar una copia.

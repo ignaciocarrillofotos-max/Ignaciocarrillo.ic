@@ -8,9 +8,9 @@ const galeriaVideos = [
     "../FOTOSVIDEOS/videos/videoboda.mp4",
     "../FOTOSVIDEOS/videos/yonadando.mp4",
     "../FOTOSVIDEOS/videos/video_web1.mp4",
-    "../FOTOSVIDEOS/videos/ó.mp4",
+    "../FOTOSVIDEOS/videos/#U00f3.mp4",
     "../FOTOSVIDEOS/videos/Fiesta40_Finca_Palomar_Mio.mp4",
-    "../FOTOSVIDEOS/videos/Volkswagen_Golf_V_Año2004.mp4",
+    "../FOTOSVIDEOS/videos/Volkswagen_Golf_V_A#U00f1o2004.mp4",
     "../FOTOSVIDEOS/videos/futbol_profesoresVSalumnos.mp4",
     "../FOTOSVIDEOS/videos/Sanse.mp4",
     "../FOTOSVIDEOS/videos/monte_nico.mp4"
