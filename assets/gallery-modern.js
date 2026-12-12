@@ -4,6 +4,11 @@ try {
   if (Array.isArray(window.galeriaActual)) images = window.galeriaActual.slice();
   else if (typeof galeriaActual !== "undefined" && Array.isArray(galeriaActual)) images = galeriaActual.slice();
 } catch (_) {}
+const galleryKey = decodeURIComponent(location.pathname.split("/").pop() || "").replace(/\.html$/, "");
+try {
+  const saved = JSON.parse(localStorage.getItem("igc-site-edits") || "{}");
+  if (Array.isArray(saved.galleries?.[galleryKey])) images = saved.galleries[galleryKey].slice();
+} catch (_) {}
 const gallery = document.getElementById('galleryGrid');
 const modal = document.getElementById('lightbox');
 const mainImg = document.getElementById('lbImage');
@@ -29,6 +34,14 @@ function render(filter='all'){
   });
   document.getElementById('resultCount').textContent=images.length;
 }
+window.IGCGalleryEditor = {
+  key: galleryKey,
+  getImages: () => images.slice(),
+  setImages: (nextImages) => {
+    images = nextImages.slice();
+    render();
+  }
+};
 function openLightbox(i){
   current=(i+images.length)%images.length; scale=1; panX=panY=0; updateTransform();
   modal.classList.add('is-open'); document.body.classList.add('no-scroll'); updateLightbox();

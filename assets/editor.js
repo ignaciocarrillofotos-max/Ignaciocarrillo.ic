@@ -30,11 +30,16 @@
   }
 
   function save() {
-    edits.text = {};
+    edits.text = edits.text || {};
     document.querySelectorAll("[data-edit-text]").forEach((element) => {
       edits.text[element.dataset.editText] = element.innerHTML;
     });
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(edits));
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(edits));
+    } catch (error) {
+      toast("No hay espacio suficiente; exporta los cambios y reduce el tamaño de las imágenes");
+      return;
+    }
     toast("Cambios guardados");
   }
 
@@ -101,6 +106,42 @@
   });
 
   enableImageEditing();
+  const galleryEditor = window.IGCGalleryEditor;
+  if (galleryEditor) {
+    const addPhotos = document.createElement("button");
+    addPhotos.type = "button";
+    addPhotos.textContent = "Añadir fotos";
+    addPhotos.addEventListener("click", () => {
+      const input = document.createElement("input");
+      input.type = "file";
+      input.accept = "image/*";
+      input.multiple = true;
+      input.addEventListener("change", async () => {
+        const files = Array.from(input.files || []);
+        if (!files.length) return;
+        const newImages = [];
+        for (const file of files) {
+          if (!file.type.startsWith("image/")) continue;
+          try {
+            newImages.push(await optimizeImage(file));
+          } catch (error) {
+            toast(`No se pudo procesar ${file.name}`);
+            return;
+          }
+        }
+        if (!newImages.length) return;
+        const next = galleryEditor.getImages().concat(newImages);
+        edits.galleries = edits.galleries || {};
+        edits.galleries[galleryEditor.key] = next;
+        galleryEditor.setImages(next);
+        addRemoveControls();
+        toast(`${newImages.length} foto(s) añadida(s); pulsa Guardar`);
+      });
+      input.click();
+    });
+    bar.querySelector(".editor-actions").prepend(addPhotos);
+    addRemoveControls();
+  }
   document.getElementById("editorSave").addEventListener("click", save);
   document.getElementById("editorExport").addEventListener("click", exportJson);
   document.getElementById("editorReset").addEventListener("click", () => {
@@ -108,4 +149,50 @@
     localStorage.removeItem(STORAGE_KEY);
     location.reload();
   });
+
+  function addRemoveControls() {
+    if (!galleryEditor) return;
+    document.querySelectorAll("#galleryGrid .media-card").forEach((card, index) => {
+      if (card.querySelector(".gallery-remove")) return;
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "gallery-remove";
+      remove.textContent = "Quitar";
+      remove.setAttribute("aria-label", `Quitar foto ${index + 1} del álbum`);
+      remove.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        const next = galleryEditor.getImages();
+        next.splice(index, 1);
+        edits.galleries = edits.galleries || {};
+        edits.galleries[galleryEditor.key] = next;
+        galleryEditor.setImages(next);
+        addRemoveControls();
+      });
+      card.appendChild(remove);
+    });
+  }
+
+  function optimizeImage(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = reject;
+      reader.onload = () => {
+        const image = new Image();
+        image.onerror = reject;
+        image.onload = () => {
+          const scale = Math.min(1, 1800 / Math.max(image.naturalWidth, image.naturalHeight));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+          canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+          const context = canvas.getContext("2d");
+          if (!context) return reject(new Error("Canvas no disponible"));
+          context.drawImage(image, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL("image/webp", 0.78));
+        };
+        image.src = String(reader.result);
+      };
+      reader.readAsDataURL(file);
+    });
+  }
 })();

@@ -21,7 +21,7 @@
     <div class="admin-main">
       <section class="admin-card">
         <h2>Edición visual</h2>
-        <p class="admin-hint">Abre la web en modo edición, modifica textos directamente y cambia imágenes haciendo clic sobre ellas.</p>
+        <p class="admin-hint">Abre la página que quieras modificar. En los álbumes podrás añadir fotos desde tu dispositivo o quitar las que no quieras mostrar. En Inicio podrás editar los textos marcados y cambiar la imagen de retrato.</p>
         <div class="admin-actions" style="margin-top:18px">
           <a class="admin-btn primary" href="index.html?edit=1">Abrir editor visual</a>
           <button class="admin-btn" id="importJson" type="button">Importar JSON</button>
@@ -30,8 +30,22 @@
         <input id="jsonFile" type="file" accept="application/json" hidden>
       </section>
       <section class="admin-card">
+        <h2>Editar álbum</h2>
+        <div class="admin-gallery-list">
+          <a class="admin-btn" href="GALERIA/deportes.html?edit=1">Deportes</a>
+          <a class="admin-btn" href="GALERIA/eventos_djs.html?edit=1">Eventos DJs</a>
+          <a class="admin-btn" href="GALERIA/eventos.html?edit=1">Eventos</a>
+          <a class="admin-btn" href="GALERIA/fauna.html?edit=1">Fauna</a>
+          <a class="admin-btn" href="GALERIA/bodas.html?edit=1">Bodas</a>
+          <a class="admin-btn" href="GALERIA/sesiones_personales.html?edit=1">Sesiones</a>
+          <a class="admin-btn" href="GALERIA/coches_transportes.html?edit=1">Vehículos</a>
+          <a class="admin-btn" href="GALERIA/paisajes.html?edit=1">Paisajes</a>
+          <a class="admin-btn" href="GALERIA/miarte.html?edit=1">Mi arte</a>
+        </div>
+      </section>
+      <section class="admin-card">
         <h3>Cómo publicar los cambios</h3>
-        <p class="admin-hint">Los cambios se guardan de forma local en este navegador. Tras exportar el JSON, súbelo al repositorio y reemplaza las imágenes modificadas en <code>FOTOSVIDEOS</code>. El archivo JSON permite conservar y transferir los textos entre dispositivos.</p>
+        <p class="admin-hint">Los cambios se guardan en este navegador, no se publican automáticamente en la web. Usa Exportar cambios para crear una copia JSON o Importar JSON para recuperar una copia en otro navegador. Para que las modificaciones estén visibles para todo el mundo, hay que incorporarlas al repositorio y volver a desplegar GitHub Pages.</p>
       </section>
     </div>
     <aside class="admin-side">
