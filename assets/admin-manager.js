@@ -40,6 +40,16 @@
     return input;
   }
 
+  function checkboxField(parent, label, checked, onChange) {
+    const wrapper = make("label", "admin-checkbox");
+    const input = make("input");
+    input.type = "checkbox";
+    input.checked = Boolean(checked);
+    input.addEventListener("change", () => onChange(input.checked));
+    wrapper.append(input, make("span", "", label));
+    parent.append(wrapper);
+  }
+
   function makeId(prefix) {
     return `${prefix}-${crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36)}`;
   }
@@ -170,6 +180,41 @@
     field(hero, "Título principal", content.hero.title, (value) => { content.hero.title = value; }, { multiline: true });
     field(hero, "Descripción", content.hero.description, (value) => { content.hero.description = value; }, { multiline: true });
     root.append(hero);
+
+    const app = make("section", "admin-card manager-section");
+    app.append(make("h2", "", "CasoTransfer"));
+    field(app, "Nombre de la app", content.app.name, (value) => { content.app.name = value; });
+    field(app, "Estado visible", content.app.status, (value) => { content.app.status = value; });
+    field(app, "Información", content.app.description, (value) => { content.app.description = value; }, { multiline: true });
+    app.append(make("p", "admin-hint", "Los botones de descarga solo se activarán cuando marques su disponibilidad y añadas un enlace seguro HTTPS de la tienda."));
+    content.app.downloads.forEach((platform, index) => {
+      const details = make("details", "manager-item");
+      details.append(make("summary", "", platform.label || `Plataforma ${index + 1}`));
+      const form = make("div", "manager-form");
+      field(form, "Texto de plataforma", platform.label, (value) => {
+        platform.label = value;
+        details.querySelector("summary").textContent = value || `Plataforma ${index + 1}`;
+      });
+      field(form, "Enlace oficial de descarga", platform.url, (value) => { platform.url = value; }, { placeholder: "https://…" });
+      checkboxField(form, "Enlace disponible para descarga", platform.enabled, (value) => { platform.enabled = value; });
+      const remove = make("button", "admin-btn danger", "Quitar plataforma");
+      remove.type = "button";
+      remove.addEventListener("click", () => {
+        content.app.downloads.splice(index, 1);
+        render();
+      });
+      form.append(remove);
+      details.append(form);
+      app.append(details);
+    });
+    const addPlatform = make("button", "admin-btn", "Añadir plataforma");
+    addPlatform.type = "button";
+    addPlatform.addEventListener("click", () => {
+      content.app.downloads.push({ id: makeId("platform"), label: "Nueva plataforma", url: "", enabled: false });
+      render();
+    });
+    app.append(addPlatform);
+    root.append(app);
 
     const sectionText = make("section", "admin-card manager-section");
     sectionText.append(make("h2", "", "Títulos y textos de secciones"));

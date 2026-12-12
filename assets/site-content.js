@@ -16,6 +16,15 @@
       servicesTitle: "Servicios",
       servicesDescription: "Cobertura profesional para distintos tipos de proyectos."
     },
+    app: {
+      name: "CasoTransfer",
+      status: "Proyecto en desarrollo",
+      description: "Estamos desarrollando CasoTransfer. Compartiremos más información y enlaces de descarga cuando la aplicación esté lista.",
+      downloads: [
+        { id: "android", label: "Android", url: "", enabled: false },
+        { id: "ios", label: "iOS", url: "", enabled: false }
+      ]
+    },
     collaborations: [
       { id: "yarto", name: "Yarto Events", category: "Eventos", image: "FOTOSVIDEOS/Ignaciocarrillo.IC/yartodj2.jpeg", logo: "FOTOSVIDEOS/logos/yartoeventsblanco.PNG", url: "https://yartoevents.com/" },
       { id: "liga-fp", name: "Liga Deportiva FP", category: "Liga Deportiva FP", image: "FOTOSVIDEOS/birgen.jpg", logo: "FOTOSVIDEOS/logos/FORMACIONPROFESIONAL_LIGA.png", url: "https://ligadeportivafp.com/" },
@@ -63,6 +72,7 @@
         ...saved,
         hero: { ...defaults.hero, ...saved.hero },
         sectionText: { ...defaults.sectionText, ...saved.sectionText },
+        app: { ...defaults.app, ...saved.app, downloads: Array.isArray(saved.app?.downloads) ? saved.app.downloads : defaults.app.downloads },
         collaborations: Array.isArray(saved.collaborations) ? saved.collaborations : defaults.collaborations,
         galleries: Array.isArray(saved.galleries) ? saved.galleries : defaults.galleries,
         services: Array.isArray(saved.services) ? saved.services : defaults.services,
@@ -158,6 +168,36 @@
       const element = document.querySelector(selector);
       if (element && typeof content.sectionText[key] === "string") element.textContent = content.sectionText[key];
     });
+
+    const appSection = document.getElementById("casotransfer");
+    if (appSection) {
+      const app = content.app;
+      const name = appSection.querySelector("[data-app-name]");
+      const status = appSection.querySelector("[data-app-status]");
+      const description = appSection.querySelector("[data-app-description]");
+      const downloads = appSection.querySelector("[data-app-downloads]");
+      if (name) name.textContent = app.name;
+      if (status) status.textContent = app.status;
+      if (description) description.textContent = app.description;
+      if (downloads) {
+        downloads.replaceChildren();
+        app.downloads.forEach((platform) => {
+          const canDownload = platform.enabled && /^https:\/\//i.test(platform.url || "");
+          const button = document.createElement(canDownload ? "a" : "button");
+          button.className = "btn app-download";
+          button.textContent = canDownload ? `Descargar para ${platform.label}` : `${platform.label} · Descarga próximamente`;
+          if (canDownload) {
+            button.href = platform.url;
+            button.target = "_blank";
+            button.rel = "noopener";
+          } else {
+            button.type = "button";
+            button.disabled = true;
+          }
+          downloads.append(button);
+        });
+      }
+    }
 
     const collaborations = document.querySelector("#colaboraciones .clients");
     if (collaborations) {
