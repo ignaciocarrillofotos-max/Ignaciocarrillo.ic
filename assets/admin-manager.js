@@ -186,7 +186,7 @@
     field(app, "Nombre de la app", content.app.name, (value) => { content.app.name = value; });
     field(app, "Estado visible", content.app.status, (value) => { content.app.status = value; });
     field(app, "Información", content.app.description, (value) => { content.app.description = value; }, { multiline: true });
-    app.append(make("p", "admin-hint", "Los botones de descarga solo se activarán cuando marques su disponibilidad y añadas un enlace seguro HTTPS de la tienda."));
+    app.append(make("p", "admin-hint", "Configura por separado el acceso web para iPhone/Android, la descarga Android y el portal para PC. Cada botón solo se activará al marcarlo disponible y añadir su enlace HTTPS."));
     content.app.downloads.forEach((platform, index) => {
       const details = make("details", "manager-item");
       details.append(make("summary", "", platform.label || `Plataforma ${index + 1}`));
@@ -195,6 +195,8 @@
         platform.label = value;
         details.querySelector("summary").textContent = value || `Plataforma ${index + 1}`;
       });
+      field(form, "Descripción", platform.detail, (value) => { platform.detail = value; }, { multiline: true });
+      field(form, "Texto del botón", platform.actionLabel, (value) => { platform.actionLabel = value; });
       field(form, "Enlace oficial de descarga", platform.url, (value) => { platform.url = value; }, { placeholder: "https://…" });
       checkboxField(form, "Enlace disponible para descarga", platform.enabled, (value) => { platform.enabled = value; });
       const remove = make("button", "admin-btn danger", "Quitar plataforma");

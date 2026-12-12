@@ -18,11 +18,12 @@
     },
     app: {
       name: "CasoTransfer",
-      status: "Proyecto en desarrollo",
-      description: "Estamos desarrollando CasoTransfer. Compartiremos más información y enlaces de descarga cuando la aplicación esté lista.",
+      status: "En desarrollo",
+      description: "CasoTransfer se podrá usar desde la web en iPhone y Android. También estamos preparando una descarga para Android y un portal web para ordenador. Los accesos estarán disponibles cuando estén listos.",
       downloads: [
-        { id: "android", label: "Android", url: "", enabled: false },
-        { id: "ios", label: "iOS", url: "", enabled: false }
+        { id: "mobile-web", label: "Web en iPhone y Android", detail: "Acceso desde el navegador del móvil, sin instalar una app en iPhone.", actionLabel: "Usar desde el móvil", url: "", enabled: false },
+        { id: "android", label: "Descarga para Android", detail: "Enlace de descarga para dispositivos Android.", actionLabel: "Descargar para Android", url: "", enabled: false },
+        { id: "desktop", label: "Portal web para PC", detail: "Acceso a CasoTransfer desde el navegador de un ordenador.", actionLabel: "Abrir portal web", url: "", enabled: false }
       ]
     },
     collaborations: [
@@ -67,12 +68,30 @@
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
       if (!saved || typeof saved !== "object" || Array.isArray(saved)) return structuredClone(defaults);
+      let app = { ...defaults.app, ...saved.app };
+      if (Array.isArray(saved.app?.downloads)) {
+        const oldPlatforms = saved.app.downloads;
+        const isOldIosAndroidShape = oldPlatforms.length === 2
+          && oldPlatforms.some((item) => item.id === "ios")
+          && oldPlatforms.some((item) => item.id === "android")
+          && !oldPlatforms.some((item) => item.id === "mobile-web");
+        app.downloads = isOldIosAndroidShape
+          ? defaults.app.downloads.map((platform) => platform.id === "android"
+            ? { ...platform, ...oldPlatforms.find((item) => item.id === "android"), ...{ label: platform.label, actionLabel: platform.actionLabel, detail: platform.detail } }
+            : platform)
+          : oldPlatforms.map((item) => {
+            const fallback = defaults.app.downloads.find((platform) => platform.id === item.id);
+            return { ...fallback, ...item };
+          });
+      } else {
+        app.downloads = defaults.app.downloads;
+      }
       return {
         ...structuredClone(defaults),
         ...saved,
         hero: { ...defaults.hero, ...saved.hero },
         sectionText: { ...defaults.sectionText, ...saved.sectionText },
-        app: { ...defaults.app, ...saved.app, downloads: Array.isArray(saved.app?.downloads) ? saved.app.downloads : defaults.app.downloads },
+        app,
         collaborations: Array.isArray(saved.collaborations) ? saved.collaborations : defaults.collaborations,
         galleries: Array.isArray(saved.galleries) ? saved.galleries : defaults.galleries,
         services: Array.isArray(saved.services) ? saved.services : defaults.services,
@@ -183,9 +202,15 @@
         downloads.replaceChildren();
         app.downloads.forEach((platform) => {
           const canDownload = platform.enabled && /^https:\/\//i.test(platform.url || "");
+          const option = document.createElement("article");
+          option.className = "app-option";
+          const optionName = document.createElement("h3");
+          optionName.textContent = platform.label;
+          const detail = document.createElement("p");
+          detail.textContent = platform.detail || "";
           const button = document.createElement(canDownload ? "a" : "button");
-          button.className = "btn app-download";
-          button.textContent = canDownload ? `Descargar para ${platform.label}` : `${platform.label} · Descarga próximamente`;
+          button.className = `btn app-download${canDownload ? " primary" : ""}`;
+          button.textContent = canDownload ? platform.actionLabel || platform.label : `${platform.actionLabel || platform.label} · Próximamente`;
           if (canDownload) {
             button.href = platform.url;
             button.target = "_blank";
@@ -194,7 +219,8 @@
             button.type = "button";
             button.disabled = true;
           }
-          downloads.append(button);
+          option.append(optionName, detail, button);
+          downloads.append(option);
         });
       }
     }
