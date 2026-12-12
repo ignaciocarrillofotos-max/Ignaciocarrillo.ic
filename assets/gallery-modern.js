@@ -21,6 +21,9 @@ function render(filter='all'){
   images.forEach((src,i)=>{
     const card=document.createElement('article'); card.className='media-card'; card.dataset.index=i;
     card.innerHTML=`<button class="media-open" aria-label="Abrir fotografía ${i+1}"><img loading="lazy" src="${src}" alt="${CONFIG.title||'Fotografía'} — ${i+1}"><span class="media-scrim"></span><span class="media-meta"><b>${String(i+1).padStart(2,'0')}</b><small>${CONFIG.title||'IG-C'}</small></span></button>`;
+    card.querySelector('img').addEventListener('error', () => {
+      card.hidden = true;
+    });
     card.querySelector('button').addEventListener('click',()=>openLightbox(i));
     gallery.appendChild(card);
   });
