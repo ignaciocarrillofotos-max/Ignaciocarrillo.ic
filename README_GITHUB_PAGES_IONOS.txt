@@ -18,5 +18,7 @@ El dominio debe apuntar a GitHub Pages y GitHub Pages debe tener configurado el 
 
 ## Panel de edición
 - Accede a `admin.html` desde el pie del sitio o directamente a `/admin.html`.
-- Usa "Abrir editor visual" para editar textos y cambiar imágenes sobre la propia web.
-- Los cambios se guardan en el navegador. Usa "Exportar cambios" para conservar una copia.
+- El panel permite cambiar la portada y textos de secciones, y añadir, editar o quitar colaboraciones, galerías, servicios y formas de contacto.
+- Puedes cargar imágenes o vídeos desde el dispositivo. Para añadir/quitar medios dentro de un álbum, abre el álbum en modo edición desde el panel.
+- Pulsa "Guardar cambios" y "Ver cambios" para revisar el resultado. "Exportar copia" crea un JSON con el contenido y los archivos cargados; "Importar copia" lo restaura.
+- La web es estática: los cambios se guardan localmente y no se publican automáticamente. Para hacerlos públicos hay que aplicarlos al repositorio y desplegar GitHub Pages. Una galería nueva también necesita una página de álbum válida en `GALERIA/`.

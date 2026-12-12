@@ -12,11 +12,18 @@ try {
 const gallery = document.getElementById('galleryGrid');
 const modal = document.getElementById('lightbox');
 const mainImg = document.getElementById('lbImage');
+const lbVideo = document.createElement('video');
+lbVideo.className = 'lb-image lb-video';
+lbVideo.controls = true;
+lbVideo.playsInline = true;
+lbVideo.hidden = true;
+mainImg.parentElement.append(lbVideo);
 const counter = document.getElementById('lbCounter');
 const thumbs = document.getElementById('lbThumbs');
 const caption = document.getElementById('lbCaption');
 let current = 0, scale = 1, startX=0, startY=0, panX=0, panY=0;
 
+function galleryTitle(){return document.querySelector('main .hero h1')?.textContent||CONFIG.title||'IG-C';}
 function fileLabel(src){
   const f=decodeURIComponent(src.split('/').pop()||'').replace(/\.[^.]+$/,'');
   return f.replace(/[-_]+/g,' ').replace(/\b\d+\b/g,'').trim();
@@ -25,15 +32,27 @@ function render(filter='all'){
   gallery.innerHTML='';
   images.forEach((src,i)=>{
     const card=document.createElement('article'); card.className='media-card'; card.dataset.index=i;
-    card.innerHTML=`<button class="media-open" aria-label="Abrir fotografía ${i+1}"><img loading="lazy" src="${src}" alt="${CONFIG.title||'Fotografía'} — ${i+1}"><span class="media-scrim"></span><span class="media-meta"><b>${String(i+1).padStart(2,'0')}</b><small>${CONFIG.title||'IG-C'}</small></span></button>`;
-    card.querySelector('img').addEventListener('error', () => {
-      card.hidden = true;
-    });
-    card.querySelector('button').addEventListener('click',()=>openLightbox(i));
+    const button=document.createElement('button'); button.className='media-open'; button.type='button';
+    const video=isVideo(src);
+    button.setAttribute('aria-label',`Abrir ${video?'vídeo':'fotografía'} ${i+1}`);
+    const media=document.createElement(video?'video':'img');
+    media.loading='lazy';
+    if(video){media.muted=true;media.loop=true;media.autoplay=true;media.playsInline=true;media.preload='metadata';}
+    else media.alt=`${galleryTitle()} — ${i+1}`;
+    Promise.resolve(window.IGCContent?.resolveMedia(src) || src).then(resolved=>{media.src=resolved;});
+    if(!video)media.addEventListener('error',()=>{card.hidden=true;});
+    const scrim=document.createElement('span');scrim.className='media-scrim';
+    const meta=document.createElement('span');meta.className='media-meta';
+    const number=document.createElement('b');number.textContent=String(i+1).padStart(2,'0');
+    const title=document.createElement('small');title.textContent=galleryTitle();
+    meta.append(number,title);button.append(media,scrim,meta);
+    button.addEventListener('click',()=>openLightbox(i));
+    card.append(button);
     gallery.appendChild(card);
   });
   document.getElementById('resultCount').textContent=images.length;
 }
+function isVideo(src){return /^igc-media-video:|\.mp4(?:$|[?#])|\.webm(?:$|[?#])|\.mov(?:$|[?#])|\.m4v(?:$|[?#])/i.test(src);}
 window.IGCGalleryEditor = {
   key: galleryKey,
   getImages: () => images.slice(),
@@ -47,12 +66,23 @@ function openLightbox(i){
   modal.classList.add('is-open'); document.body.classList.add('no-scroll'); updateLightbox();
 }
 function closeLightbox(){modal.classList.remove('is-open'); document.body.classList.remove('no-scroll');}
-function updateTransform(){mainImg.style.transform=`translate(${panX}px,${panY}px) scale(${scale})`; mainImg.style.cursor=scale>1?'grab':'zoom-in';}
-function updateLightbox(){
-  if(!images.length)return; mainImg.src=images[current]; mainImg.alt=`${CONFIG.title||'Fotografía'} ${current+1}`;
+function updateTransform(){const target=lbVideo.hidden?mainImg:lbVideo;target.style.transform=`translate(${panX}px,${panY}px) scale(${scale})`; target.style.cursor=scale>1?'grab':'zoom-in';}
+async function updateLightbox(){
+  if(!images.length)return;
+  const src=images[current],video=isVideo(src),resolved=await (window.IGCContent?.resolveMedia(src) || src);
+  mainImg.hidden=video;lbVideo.hidden=!video;
+  if(video){lbVideo.src=resolved;lbVideo.load();}
+  else{lbVideo.pause();lbVideo.removeAttribute('src');mainImg.src=resolved;mainImg.alt=`${galleryTitle()} ${current+1}`;}
   counter.textContent=`${current+1} / ${images.length}`; caption.textContent=fileLabel(images[current]);
-  thumbs.innerHTML=images.map((s,i)=>`<button class="thumb ${i===current?'active':''}" aria-label="Ir a fotografía ${i+1}"><img src="${s}" alt=""></button>`).join('');
-  thumbs.querySelectorAll('.thumb').forEach((b,i)=>b.onclick=()=>{current=i;scale=1;panX=panY=0;updateTransform();updateLightbox();});
+  thumbs.replaceChildren();
+  images.forEach((thumbSrc,i)=>{
+    const button=document.createElement('button');button.className=`thumb ${i===current?'active':''}`;button.setAttribute('aria-label',`Ir a ${isVideo(thumbSrc)?'vídeo':'fotografía'} ${i+1}`);
+    const media=document.createElement(isVideo(thumbSrc)?'video':'img');
+    if(media instanceof HTMLVideoElement){media.muted=true;media.preload='metadata';}
+    else media.alt='';
+    Promise.resolve(window.IGCContent?.resolveMedia(thumbSrc)||thumbSrc).then(resolvedThumb=>{media.src=resolvedThumb;});
+    button.append(media);button.onclick=()=>{current=i;scale=1;panX=panY=0;updateTransform();updateLightbox();};thumbs.append(button);
+  });
 }
 function step(n){current=(current+n+images.length)%images.length;scale=1;panX=panY=0;updateTransform();updateLightbox();}
 document.getElementById('lbClose').onclick=closeLightbox;

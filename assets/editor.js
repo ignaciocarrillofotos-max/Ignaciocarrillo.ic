@@ -38,19 +38,39 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(edits));
     } catch (error) {
       toast("No hay espacio suficiente; exporta los cambios y reduce el tamaño de las imágenes");
-      return;
+      return false;
     }
     toast("Cambios guardados");
+    return true;
   }
 
-  function exportJson() {
-    save();
-    const blob = new Blob([JSON.stringify(edits, null, 2)], { type: "application/json" });
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(blob);
-    link.download = "igc-site-content.json";
-    link.click();
-    URL.revokeObjectURL(link.href);
+  async function exportJson() {
+    if (!save()) return;
+    try {
+      const media = window.IGCContent ? await window.IGCContent.allMedia() : {};
+      const serializableMedia = {};
+      for (const [id, blob] of Object.entries(media)) {
+        serializableMedia[id] = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(reader.error);
+          reader.readAsDataURL(blob);
+        });
+      }
+      const bundle = {
+        content: JSON.parse(localStorage.getItem("igc-site-content") || "{}"),
+        albumChanges: edits,
+        media: serializableMedia
+      };
+      const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: "application/json" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "igc-contenido-web.json";
+      link.click();
+      URL.revokeObjectURL(link.href);
+    } catch (error) {
+      toast("No se pudo exportar la copia con los archivos multimedia");
+    }
   }
 
   function enableImageEditing() {
@@ -110,20 +130,31 @@
   if (galleryEditor) {
     const addPhotos = document.createElement("button");
     addPhotos.type = "button";
-    addPhotos.textContent = "Añadir fotos";
+    addPhotos.textContent = "Añadir foto/vídeo";
     addPhotos.addEventListener("click", () => {
       const input = document.createElement("input");
       input.type = "file";
-      input.accept = "image/*";
+      input.accept = "image/*,video/*";
       input.multiple = true;
       input.addEventListener("change", async () => {
         const files = Array.from(input.files || []);
         if (!files.length) return;
         const newImages = [];
         for (const file of files) {
-          if (!file.type.startsWith("image/")) continue;
+          if (!file.type.startsWith("image/") && !file.type.startsWith("video/")) continue;
           try {
-            newImages.push(await optimizeImage(file));
+            if (file.type.startsWith("video/")) {
+              if (!window.IGCContent) throw new Error("La carga de vídeo no está disponible");
+              if (file.size > 24 * 1024 * 1024) {
+                toast("El vídeo supera el límite local de 24 MB");
+                return;
+              }
+              const id = `album-${crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36)}`;
+              await window.IGCContent.putMedia(id, file);
+              newImages.push(`igc-media-video:${id}`);
+            } else {
+              newImages.push(await optimizeImage(file));
+            }
           } catch (error) {
             toast(`No se pudo procesar ${file.name}`);
             return;
@@ -135,7 +166,7 @@
         edits.galleries[galleryEditor.key] = next;
         galleryEditor.setImages(next);
         addRemoveControls();
-        toast(`${newImages.length} foto(s) añadida(s); pulsa Guardar`);
+        toast(`${newImages.length} archivo(s) multimedia añadido(s); pulsa Guardar`);
       });
       input.click();
     });
