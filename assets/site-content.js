@@ -19,7 +19,7 @@
     app: {
       name: "CasoTransfer",
       status: "Prototipo en desarrollo",
-      description: "Un proyecto en desarrollo para compartir archivos digitales de forma más sencilla. El prototipo se puede abrir desde el navegador del móvil, la tablet o el ordenador.",
+      description: "Un proyecto tecnológico en desarrollo para compartir archivos digitales.",
       downloads: [
         { id: "web", label: "Prototipo web", detail: "Un mismo acceso desde el navegador de móvil, tablet u ordenador.", actionLabel: "Abrir prototipo", url: "https://casotransfer.ignaciocarrillo.es/", enabled: true },
         { id: "android", label: "App para Android", detail: "La descarga para Android se anunciará cuando esté disponible.", actionLabel: "Descarga próximamente", url: "", enabled: false }
@@ -69,6 +69,9 @@
       if (!saved || typeof saved !== "object" || Array.isArray(saved)) return structuredClone(defaults);
       let app = { ...defaults.app, ...saved.app };
       if (app.status === "En desarrollo") app.status = defaults.app.status;
+      if (app.description === "Un proyecto en desarrollo para compartir archivos digitales de forma más sencilla. El prototipo se puede abrir desde el navegador del móvil, la tablet o el ordenador.") {
+        app.description = defaults.app.description;
+      }
       if (app.description === "CasoTransfer se podrá usar desde la web en iPhone y Android. También estamos preparando una descarga para Android y un portal web para ordenador. Los accesos estarán disponibles cuando estén listos.") {
         app.description = defaults.app.description;
       }
