@@ -18,12 +18,12 @@
     },
     app: {
       name: "CasoTransfer",
-      status: "En desarrollo",
-      description: "CasoTransfer se podrá usar desde la web en iPhone y Android. También estamos preparando una descarga para Android y un portal web para ordenador. Los accesos estarán disponibles cuando estén listos.",
+      status: "Prototipo en desarrollo",
+      description: "Una nueva forma de enviar, recibir y compartir contenido digital. CasoTransfer cuenta con una primera base funcional y se prepara para una nueva etapa de desarrollo intensivo durante el verano de 2027. Esta fecha marca el comienzo de esa etapa, no una fecha de lanzamiento comercial.",
       downloads: [
-        { id: "mobile-web", label: "Web en iPhone y Android", detail: "Acceso desde el navegador del móvil, sin instalar una app en iPhone.", actionLabel: "Usar desde el móvil", url: "", enabled: false },
-        { id: "android", label: "Descarga para Android", detail: "Enlace de descarga para dispositivos Android.", actionLabel: "Descargar para Android", url: "", enabled: false },
-        { id: "desktop", label: "Portal web para PC", detail: "Acceso a CasoTransfer desde el navegador de un ordenador.", actionLabel: "Abrir portal web", url: "", enabled: false }
+        { id: "mobile-web", label: "Probar desde el móvil", detail: "Abre el prototipo web desde el navegador de iPhone o Android.", actionLabel: "Abrir prototipo", url: "https://casotransfer.ignaciocarrillo.es/", enabled: true },
+        { id: "android", label: "App para Android", detail: "La descarga para Android se anunciará cuando esté disponible.", actionLabel: "Descarga próximamente", url: "", enabled: false },
+        { id: "desktop", label: "Portal para PC", detail: "Explora el prototipo web desde el navegador de tu ordenador.", actionLabel: "Abrir portal", url: "https://casotransfer.ignaciocarrillo.es/", enabled: true }
       ]
     },
     collaborations: [
@@ -69,6 +69,10 @@
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
       if (!saved || typeof saved !== "object" || Array.isArray(saved)) return structuredClone(defaults);
       let app = { ...defaults.app, ...saved.app };
+      if (app.status === "En desarrollo") app.status = defaults.app.status;
+      if (app.description === "CasoTransfer se podrá usar desde la web en iPhone y Android. También estamos preparando una descarga para Android y un portal web para ordenador. Los accesos estarán disponibles cuando estén listos.") {
+        app.description = defaults.app.description;
+      }
       if (Array.isArray(saved.app?.downloads)) {
         const oldPlatforms = saved.app.downloads;
         const isOldIosAndroidShape = oldPlatforms.length === 2
@@ -81,7 +85,21 @@
             : platform)
           : oldPlatforms.map((item) => {
             const fallback = defaults.app.downloads.find((platform) => platform.id === item.id);
-            return { ...fallback, ...item };
+            const migratedPrototypeUrl = fallback
+              && ["mobile-web", "desktop"].includes(item.id)
+              && item.enabled === false
+              && !item.url;
+            return {
+              ...fallback,
+              ...item,
+              ...(migratedPrototypeUrl ? {
+                url: fallback.url,
+                enabled: fallback.enabled,
+                label: fallback.label,
+                detail: fallback.detail,
+                actionLabel: fallback.actionLabel
+              } : {})
+            };
           });
       } else {
         app.downloads = defaults.app.downloads;
@@ -201,17 +219,18 @@
       if (downloads) {
         downloads.replaceChildren();
         app.downloads.forEach((platform) => {
-          const canDownload = platform.enabled && /^https:\/\//i.test(platform.url || "");
+          const canOpen = platform.enabled && /^https:\/\//i.test(platform.url || "");
           const option = document.createElement("article");
           option.className = "app-option";
           const optionName = document.createElement("h3");
           optionName.textContent = platform.label;
           const detail = document.createElement("p");
           detail.textContent = platform.detail || "";
-          const button = document.createElement(canDownload ? "a" : "button");
-          button.className = `btn app-download${canDownload ? " primary" : ""}`;
-          button.textContent = canDownload ? platform.actionLabel || platform.label : `${platform.actionLabel || platform.label} · Próximamente`;
-          if (canDownload) {
+          const button = document.createElement(canOpen ? "a" : "button");
+          button.className = `btn app-download${canOpen ? " primary" : ""}`;
+          const actionLabel = platform.actionLabel || platform.label;
+          button.textContent = canOpen || /próximamente/i.test(actionLabel) ? actionLabel : `${actionLabel} · Próximamente`;
+          if (canOpen) {
             button.href = platform.url;
             button.target = "_blank";
             button.rel = "noopener";
@@ -222,6 +241,14 @@
           option.append(optionName, detail, button);
           downloads.append(option);
         });
+        let more = appSection.querySelector(".app-more");
+        if (!more) {
+          more = document.createElement("a");
+          more.className = "app-more";
+          downloads.after(more);
+        }
+        more.href = "casotransfer.html";
+        more.textContent = "Conoce el proyecto y su visión →";
       }
     }
 
