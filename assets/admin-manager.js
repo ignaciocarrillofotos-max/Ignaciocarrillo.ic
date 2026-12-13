@@ -186,7 +186,7 @@
     field(app, "Nombre de la app", content.app.name, (value) => { content.app.name = value; });
     field(app, "Estado visible", content.app.status, (value) => { content.app.status = value; });
     field(app, "Información", content.app.description, (value) => { content.app.description = value; }, { multiline: true });
-    app.append(make("p", "admin-hint", "Configura por separado el acceso web para iPhone/Android, la descarga Android y el portal para PC. Cada botón solo se activará al marcarlo disponible y añadir su enlace HTTPS."));
+    app.append(make("p", "admin-hint", "Configura un único acceso web válido desde móvil, tablet y ordenador, además del futuro enlace de descarga para Android. Cada botón solo se activará al marcarlo disponible y añadir su enlace HTTPS."));
     content.app.downloads.forEach((platform, index) => {
       const details = make("details", "manager-item");
       details.append(make("summary", "", platform.label || `Plataforma ${index + 1}`));

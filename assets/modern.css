@@ -68,7 +68,7 @@ section{padding:84px 0}
 .app-signal-arrow{position:absolute;right:-7px;top:-2px;width:44px;height:44px;border:1px solid #587263;border-radius:50%;display:grid;place-items:center;background:#111712;color:#a7b8ae;font-size:18px}
 @keyframes case-pulse{50%{transform:scale(.94);opacity:.55}}
 .app-access-wrap{position:relative;margin-top:38px}
-.app-downloads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+.app-downloads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;max-width:820px}
 .app-option{min-width:0;padding:17px 18px;border:1px solid rgba(190,215,201,.12);border-radius:14px;background:rgba(10,14,11,.78);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 14px;align-items:center}
 .app-option h3{margin:0;font-size:14px}.app-option p{grid-column:1/-1;margin:4px 0 12px;color:#7f8e84;font-size:12px;line-height:1.5}.app-option .app-download{grid-column:1/-1;width:100%;min-height:42px}
 .app-download[disabled]{opacity:.72;cursor:not-allowed;background:#171c18;color:var(--muted);border-color:#39443c}
@@ -124,6 +124,22 @@ section{padding:84px 0}
 .case-footer p a{color:#c4d2c9}
 .case-back{color:var(--green)}
 .status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 14px rgba(24,182,106,.7);vertical-align:middle}
+.case-hero-simple{background:radial-gradient(ellipse at 82% 25%,rgba(24,182,106,.09),transparent 36%),var(--bg)}
+.case-status-card{padding:28px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#111813,#0c100d);box-shadow:0 22px 60px rgba(0,0,0,.2)}
+.case-status-heading{display:flex;align-items:center;gap:9px;color:#b9c9bf;font-size:11px;font-weight:800;letter-spacing:.13em}
+.case-status-label{margin:28px 0 8px!important;color:#829187!important;font-size:10px;letter-spacing:.13em;font-weight:800}
+.case-status-card h2{margin:0 0 8px;font-size:24px;letter-spacing:-.03em}
+.case-status-card>p:not(.case-status-label){margin:0;color:#aebbb2;font-size:13px;line-height:1.75}
+.case-status-divider{height:1px;margin:22px 0;background:var(--line)}
+.case-status-date{display:block;color:var(--text);font-size:20px}
+.case-objectives{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;padding:0;list-style:none;border-top:1px solid var(--line)}
+.case-objectives li{position:relative;padding:17px 0 17px 24px;border-bottom:1px solid var(--line);color:#c6d0c9;line-height:1.65}
+.case-objectives li:before{content:"";position:absolute;left:2px;top:27px;width:7px;height:7px;border-radius:50%;background:var(--green)}
+.case-outro{padding:66px 0;background:#0d110e;border-block:1px solid var(--line)}
+.case-outro .container{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.case-outro .eyebrow{margin:0 0 12px}
+.case-outro h2{margin:0;font-size:clamp(34px,5vw,58px);letter-spacing:-.045em;line-height:1.04}
+.case-outro .container>p:last-child{margin:0;color:var(--green);font-size:12px;font-weight:800;letter-spacing:.14em}
 .footer{border-top:1px solid var(--line);padding:48px 0;color:var(--muted)}.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px}.footer h3,.footer h4{color:var(--text)}.footer a{display:block;margin:7px 0}.footer-bottom{margin-top:30px;font-size:11px;color:#748078}
 .whatsapp{position:fixed;right:18px;bottom:18px;z-index:70;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#04130b;font-size:11px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 /* Gallery viewer */
@@ -141,6 +157,7 @@ section{padding:84px 0}
 @media(max-width:600px){.app-promo{padding:58px 0 42px}.app-promo-inner{gap:28px}.app-copy h2{font-size:clamp(42px,14vw,58px)}.app-showcase{min-height:280px;border-radius:20px}.app-signal{width:170px;height:170px}.ring-two{inset:24px}.app-signal-core{inset:54px;font-size:20px}.app-showcase-head{left:22px;right:22px;top:24px}.app-showcase-foot{left:22px;right:22px;bottom:22px}.app-actions{width:100%}.app-actions .btn{width:100%}.app-access-wrap{margin-top:24px}.app-option{padding:15px}}
 @media(max-width:600px){.app-promo-inner,.app-copy,.app-showcase,.app-access-wrap{min-width:0;max-width:100%}.app-promo-inner{grid-template-columns:minmax(0,1fr)}.app-showcase{width:100%;aspect-ratio:auto}.app-signal{width:150px;height:150px}.ring-two{inset:22px}.app-signal-core{inset:48px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(max-width:600px){.case-objectives{grid-template-columns:1fr}.case-status-card{padding:22px}.case-outro{padding:50px 0}.case-outro .container{align-items:flex-start;flex-direction:column}}
 
 .skip-link{position:fixed;left:12px;top:-80px;z-index:200;padding:10px 14px;background:#fff;color:#081009;font-weight:800;transition:top .2s}
 .skip-link:focus{top:12px}

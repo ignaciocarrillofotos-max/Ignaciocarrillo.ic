@@ -19,11 +19,10 @@
     app: {
       name: "CasoTransfer",
       status: "Prototipo en desarrollo",
-      description: "Una nueva forma de enviar, recibir y compartir contenido digital. CasoTransfer cuenta con una primera base funcional y se prepara para una nueva etapa de desarrollo intensivo durante el verano de 2027. Esta fecha marca el comienzo de esa etapa, no una fecha de lanzamiento comercial.",
+      description: "Un proyecto en desarrollo para compartir archivos digitales de forma más sencilla. El prototipo se puede abrir desde el navegador del móvil, la tablet o el ordenador.",
       downloads: [
-        { id: "mobile-web", label: "Probar desde el móvil", detail: "Abre el prototipo web desde el navegador de iPhone o Android.", actionLabel: "Abrir prototipo", url: "https://casotransfer.ignaciocarrillo.es/", enabled: true },
-        { id: "android", label: "App para Android", detail: "La descarga para Android se anunciará cuando esté disponible.", actionLabel: "Descarga próximamente", url: "", enabled: false },
-        { id: "desktop", label: "Portal para PC", detail: "Explora el prototipo web desde el navegador de tu ordenador.", actionLabel: "Abrir portal", url: "https://casotransfer.ignaciocarrillo.es/", enabled: true }
+        { id: "web", label: "Prototipo web", detail: "Un mismo acceso desde el navegador de móvil, tablet u ordenador.", actionLabel: "Abrir prototipo", url: "https://casotransfer.ignaciocarrillo.es/", enabled: true },
+        { id: "android", label: "App para Android", detail: "La descarga para Android se anunciará cuando esté disponible.", actionLabel: "Descarga próximamente", url: "", enabled: false }
       ]
     },
     collaborations: [
@@ -75,32 +74,17 @@
       }
       if (Array.isArray(saved.app?.downloads)) {
         const oldPlatforms = saved.app.downloads;
-        const isOldIosAndroidShape = oldPlatforms.length === 2
-          && oldPlatforms.some((item) => item.id === "ios")
-          && oldPlatforms.some((item) => item.id === "android")
-          && !oldPlatforms.some((item) => item.id === "mobile-web");
-        app.downloads = isOldIosAndroidShape
-          ? defaults.app.downloads.map((platform) => platform.id === "android"
-            ? { ...platform, ...oldPlatforms.find((item) => item.id === "android"), ...{ label: platform.label, actionLabel: platform.actionLabel, detail: platform.detail } }
-            : platform)
-          : oldPlatforms.map((item) => {
-            const fallback = defaults.app.downloads.find((platform) => platform.id === item.id);
-            const migratedPrototypeUrl = fallback
-              && ["mobile-web", "desktop"].includes(item.id)
-              && item.enabled === false
-              && !item.url;
-            return {
-              ...fallback,
-              ...item,
-              ...(migratedPrototypeUrl ? {
-                url: fallback.url,
-                enabled: fallback.enabled,
-                label: fallback.label,
-                detail: fallback.detail,
-                actionLabel: fallback.actionLabel
-              } : {})
-            };
-          });
+        const savedWeb = oldPlatforms.find((item) => ["web", "mobile-web", "desktop"].includes(item.id));
+        const savedAndroid = oldPlatforms.find((item) => item.id === "android");
+        const web = { ...defaults.app.downloads[0] };
+        if (savedWeb && /^https:\/\//i.test(savedWeb.url || "")) {
+          web.url = savedWeb.url;
+          web.enabled = Boolean(savedWeb.enabled);
+        }
+        app.downloads = [
+          web,
+          { ...defaults.app.downloads[1], ...(savedAndroid || {}) }
+        ];
       } else {
         app.downloads = defaults.app.downloads;
       }
@@ -241,14 +225,6 @@
           option.append(optionName, detail, button);
           downloads.append(option);
         });
-        let more = appSection.querySelector(".app-more");
-        if (!more) {
-          more = document.createElement("a");
-          more.className = "app-more";
-          downloads.after(more);
-        }
-        more.href = "casotransfer.html";
-        more.textContent = "Conoce el proyecto y su visión →";
       }
     }
 
