@@ -31,9 +31,10 @@
     {
       "kind": "video",
       "title": "La idea detrás del proyecto",
-      "description": "Espacio reservado para vídeo corporativo.",
+      "description": "Presentación audiovisual de CasoTransfer.",
       "label": "VÍDEO CORPORATIVO",
-      "featured": true
+      "featured": true,
+      "src": "assets/casotransfer-media/casotransfer-presentacion.mp4"
     },
     {
       "kind": "video",
