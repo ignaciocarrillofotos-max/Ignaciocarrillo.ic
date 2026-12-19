@@ -1,0 +1,238 @@
+(() => {
+  document.documentElement.classList.remove("ct-no-js");
+  const page = document.querySelector(".ct-page");
+  if (!page) return;
+
+  const nav = document.querySelector(".ct-nav");
+  const menuButton = document.querySelector(".ct-menu-button");
+  const localContentUrl = new URL("../data/casottransfer-content.json", document.currentScript.src);
+  const apiEndpoint = document.querySelector('meta[name="casottransfer-content-api"]')?.content.trim();
+
+  function closeMenu() {
+    nav?.classList.remove("ct-nav-open");
+    menuButton?.setAttribute("aria-expanded", "false");
+    menuButton?.setAttribute("aria-label", "Abrir menú");
+  }
+
+  menuButton?.addEventListener("click", () => {
+    const expanded = menuButton.getAttribute("aria-expanded") !== "true";
+    nav?.classList.toggle("ct-nav-open", expanded);
+    menuButton.setAttribute("aria-expanded", String(expanded));
+    menuButton.setAttribute("aria-label", expanded ? "Cerrar menú" : "Abrir menú");
+  });
+
+  nav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeMenu();
+  });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 680) closeMenu();
+  }, { passive: true });
+
+  const year = document.getElementById("ct-year");
+  if (year) year.textContent = String(new Date().getFullYear());
+
+  function safeMediaUrl(value) {
+    if (typeof value !== "string" || !value.trim()) return null;
+    try {
+      const url = new URL(value, document.baseURI);
+      const localDevelopment = ["localhost", "127.0.0.1"].includes(url.hostname);
+      if (
+        url.username ||
+        url.password ||
+        (url.protocol !== "https:" && !(localDevelopment && url.protocol === "http:"))
+      ) return null;
+      return url.href;
+    } catch {
+      return null;
+    }
+  }
+
+  function make(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (typeof text === "string") element.textContent = text;
+    return element;
+  }
+
+  function renderAudiences(items) {
+    if (!Array.isArray(items) || !items.length) return;
+    const list = document.querySelector('[data-content-list="audiences"]');
+    if (!list) return;
+    const fragment = document.createDocumentFragment();
+    items.forEach((item, index) => {
+      if (typeof item?.title !== "string" || typeof item?.description !== "string") return;
+      const card = make("article", "ct-audience-card");
+      card.append(make("span", "", String(index + 1).padStart(2, "0")));
+      card.append(make("h3", "", item.title), make("p", "", item.description));
+      fragment.append(card);
+    });
+    if (fragment.childElementCount) list.replaceChildren(fragment);
+  }
+
+  function renderShowcase(items) {
+    if (!Array.isArray(items) || !items.length) return;
+    const list = document.querySelector('[data-content-list="showcase"]');
+    if (!list) return;
+    const fragment = document.createDocumentFragment();
+    items.forEach((item) => {
+      if (typeof item?.title !== "string" || typeof item?.description !== "string") return;
+      const card = make("article", `ct-media-card${item.featured ? " ct-media-large" : ""}${item.wide ? " ct-media-wide" : ""}`);
+      const mediaUrl = safeMediaUrl(item.src);
+      if (mediaUrl && item.kind === "image") {
+        const image = make("img", "ct-media-item-image");
+        image.src = mediaUrl;
+        image.alt = typeof item.alt === "string" ? item.alt : item.title;
+        image.loading = "lazy";
+        card.append(image);
+      } else if (mediaUrl && item.kind === "video") {
+        const video = make("video", "ct-media-item-video");
+        video.controls = true;
+        video.preload = "metadata";
+        video.setAttribute("aria-label", item.title);
+        const source = document.createElement("source");
+        source.src = mediaUrl;
+        source.type = "video/mp4";
+        video.append(source);
+        card.append(video);
+      } else {
+        const placeholder = make("div", "ct-media-placeholder");
+        const iconClass = item.kind === "presenter" ? "ct-person-icon" : item.kind === "image" ? "ct-image-icon" : "ct-play-icon";
+        const icon = make("span", `ct-placeholder-icon ${iconClass}`, item.kind === "presenter" ? "CT" : "");
+        icon.setAttribute("aria-hidden", "true");
+        const label = make("span", "", typeof item.label === "string" ? item.label : "CONTENIDO EN PREPARACIÓN");
+        placeholder.append(icon, label);
+        card.append(placeholder);
+      }
+      const caption = make("div", "ct-media-caption");
+      caption.append(make("h3", "", item.title), make("p", "", item.description));
+      card.append(caption);
+      fragment.append(card);
+    });
+    if (fragment.childElementCount) list.replaceChildren(fragment);
+  }
+
+  function renderFaq(items) {
+    if (!Array.isArray(items) || !items.length) return;
+    const list = document.querySelector('[data-content-list="faq"]');
+    if (!list) return;
+    const fragment = document.createDocumentFragment();
+    items.forEach((item) => {
+      if (typeof item?.question !== "string" || typeof item?.answer !== "string") return;
+      const details = make("details");
+      const summary = make("summary", "", item.question);
+      summary.append(make("span", ""));
+      summary.lastElementChild.setAttribute("aria-hidden", "true");
+      details.append(summary, make("p", "", item.answer));
+      fragment.append(details);
+    });
+    if (fragment.childElementCount) list.replaceChildren(fragment);
+  }
+
+  function renderNews(items) {
+    if (!Array.isArray(items) || !items.length) return;
+    const list = document.querySelector('[data-content-list="news"]');
+    if (!list) return;
+    const fragment = document.createDocumentFragment();
+    items.forEach((item) => {
+      if (typeof item?.title !== "string" || typeof item?.description !== "string") return;
+      const card = make("article", "ct-news-card");
+      if (typeof item.date === "string") card.append(make("p", "ct-news-date", item.date));
+      card.append(make("h3", "", item.title), make("p", "", item.description));
+      fragment.append(card);
+    });
+    if (fragment.childElementCount) list.replaceChildren(fragment);
+  }
+
+  function renderBranding(branding) {
+    if (!branding || typeof branding !== "object" || Array.isArray(branding)) return;
+    if (typeof branding.name === "string" && branding.name.trim()) {
+      document.querySelectorAll("[data-brand-name]").forEach((element) => {
+        element.textContent = branding.name;
+      });
+      document.querySelectorAll(".ct-brand").forEach((element) => {
+        element.setAttribute("aria-label", `${branding.name} — inicio`);
+      });
+    }
+
+    const markUrl = safeMediaUrl(branding.markUrl);
+    if (markUrl) {
+      document.querySelectorAll("[data-brand-mark]").forEach((mark) => {
+        const image = make("img", "ct-brand-mark-image");
+        image.src = markUrl;
+        image.alt = "";
+        image.setAttribute("aria-hidden", "true");
+        mark.replaceChildren(image);
+      });
+    }
+
+    const logoUrl = safeMediaUrl(branding.logoUrl);
+    if (logoUrl) {
+      document.querySelectorAll(".ct-brand-name").forEach((wordmark) => {
+        const image = make("img", "ct-wordmark-image");
+        image.src = logoUrl;
+        image.alt = "";
+        wordmark.replaceWith(image);
+      });
+    }
+  }
+
+  function applyContent(content) {
+    if (!content || typeof content !== "object" || Array.isArray(content)) {
+      throw new TypeError("El contenido de CasotTransfer debe ser un objeto JSON.");
+    }
+    renderBranding(content.branding);
+    if (content.copy && typeof content.copy === "object" && !Array.isArray(content.copy)) {
+      document.querySelectorAll("[data-copy]").forEach((element) => {
+        const key = element.dataset.copy;
+        if (typeof content.copy[key] === "string") element.textContent = content.copy[key];
+      });
+    }
+    renderAudiences(content.audiences);
+    renderShowcase(content.showcase);
+    renderNews(content.news);
+    renderFaq(content.faq);
+    document.querySelectorAll(".ct-reveal").forEach((element) => observer?.observe(element));
+  }
+
+  const observer = "IntersectionObserver" in window
+    ? new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("ct-visible");
+        currentObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.12 })
+    : null;
+
+  function enableReveals() {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelectorAll(".ct-section, .ct-legal").forEach((section) => {
+      section.querySelectorAll(".ct-section-heading, .ct-intro-copy, .ct-audience-card, .ct-media-card, .ct-updates-empty, .ct-community-panel, .ct-faq-list details, .ct-legal-inner").forEach((element) => {
+        element.classList.add("ct-reveal");
+        if (prefersReducedMotion || !observer) element.classList.add("ct-visible");
+        else observer.observe(element);
+      });
+    });
+  }
+
+  enableReveals();
+
+  const configuredUrl = apiEndpoint ? safeMediaUrl(apiEndpoint) : null;
+  if (apiEndpoint && !configuredUrl) {
+    console.error("CasotTransfer: el endpoint de contenido debe usar HTTPS.");
+  }
+  // This public reader never writes content or carries admin credentials; privileged editing belongs on the server.
+  const contentUrl = configuredUrl || localContentUrl.href;
+  fetch(contentUrl, {
+    headers: { Accept: "application/json" },
+    credentials: new URL(contentUrl).origin === location.origin ? "same-origin" : "omit",
+    cache: "no-store"
+  })
+    .then((response) => {
+      if (!response.ok) throw new Error(`Error HTTP ${response.status} al cargar el contenido.`);
+      return response.json();
+    })
+    .then(applyContent)
+    .catch((error) => console.error("CasotTransfer: no se pudo cargar el contenido remoto; se mantiene el contenido estático.", error));
+})();
