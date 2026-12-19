@@ -123,7 +123,18 @@
         const video = make("video", "ct-media-item-video");
         video.controls = true;
         video.preload = "metadata";
+        video.playsInline = true;
         video.setAttribute("aria-label", item.title);
+        video.addEventListener("pointerenter", (event) => {
+          if (event.pointerType !== "mouse") return;
+          video.muted = true;
+          video.play().catch((error) => {
+            console.warn("CasoTransfer: no se pudo iniciar el vídeo al pasar el cursor.", error);
+          });
+        });
+        video.addEventListener("pointerleave", (event) => {
+          if (event.pointerType === "mouse") video.pause();
+        });
         const source = document.createElement("source");
         source.src = mediaUrl;
         const extension = item.src.split(/[?#]/)[0].split(".").pop().toLowerCase();

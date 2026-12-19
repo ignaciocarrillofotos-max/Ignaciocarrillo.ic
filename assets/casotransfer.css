@@ -170,7 +170,9 @@ body.ct-page {
 .ct-media-caption h3 { margin: 0; font-size: 13px; font-weight: 600; }
 .ct-media-caption p { margin: 7px 0 0; color: var(--ct-muted); font-size: 11px; line-height: 1.7; }
 .ct-media-wide .ct-media-caption { align-self: center; padding-inline: 28px; }
-.ct-media-item-image, .ct-media-item-video { display: block; width: 100%; max-height: 360px; aspect-ratio: 16 / 9; object-fit: cover; background: #060907; }
+.ct-media-item-image, .ct-media-item-video { display: block; width: 100%; max-height: 360px; aspect-ratio: 16 / 9; background: #060907; }
+.ct-media-item-image { object-fit: cover; }
+.ct-media-item-video { object-fit: contain; }
 
 .ct-updates { background: #0c120e; border-block: 1px solid rgba(255,255,255,.055); }
 .ct-updates-layout { display: grid; grid-template-columns: 1fr .8fr; align-items: center; gap: 70px; }
