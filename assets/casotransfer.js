@@ -182,9 +182,6 @@
   async function renderBranding(branding) {
     if (!branding || typeof branding !== "object" || Array.isArray(branding)) return;
     if (typeof branding.name === "string" && branding.name.trim()) {
-      document.querySelectorAll("[data-brand-name]").forEach((element) => {
-        element.textContent = branding.name;
-      });
       document.title = `${branding.name} — Grandes archivos. Grandes ideas.`;
       document.querySelectorAll(".ct-brand").forEach((element) => {
         element.setAttribute("aria-label", `${branding.name} — inicio`);
@@ -203,11 +200,9 @@
 
     const logoUrl = await resolveMediaUrl(branding.logoUrl);
     if (logoUrl) {
-      document.querySelectorAll("[data-brand-name]").forEach((wordmark) => {
-        const image = make("img", `ct-wordmark-image ${wordmark.className}`);
+      document.querySelectorAll("[data-brand-logo]").forEach((image) => {
         image.src = logoUrl;
         image.alt = `${branding.name || "CasoTransfer"} — logotipo`;
-        wordmark.replaceWith(image);
       });
     }
   }
