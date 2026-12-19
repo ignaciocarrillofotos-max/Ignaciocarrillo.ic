@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title description">
+  <title id="title">CasoTransfer</title>
+  <desc id="description">CasoTransfer. Grandes archivos. Grandes ideas.</desc>
+  <style>
+    text { font-family: Montserrat, Arial, sans-serif; font-weight: 700; }
+  </style>
+  <text x="12" y="156" fill="#ffffff" font-size="138" letter-spacing="-8">Caso</text>
+  <text x="348" y="156" fill="#36e5a0" font-size="138" letter-spacing="-8">Transfer</text>
+  <text x="18" y="246" fill="#ffffff" font-size="49" letter-spacing="8">GRANDES ARCHIVOS</text>
+  <circle cx="718" cy="228" r="7" fill="#36e5a0"/>
+  <text x="750" y="246" fill="#ffffff" font-size="40" letter-spacing="6">GRANDES IDEAS</text>
+  <circle cx="1184" cy="228" r="7" fill="#36e5a0"/>
+</svg>

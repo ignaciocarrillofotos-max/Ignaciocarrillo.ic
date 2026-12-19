@@ -168,7 +168,12 @@
 
   function safeLink(value) {
     const link = String(value || "").trim();
-    if (/^(https?:|mailto:|tel:|\/|\.\/|\.\.\/|#)/i.test(link)) return link;
+    if (/^(https?:|mailto:|tel:)/i.test(link)) return link;
+    try {
+      if (new URL(link, location.href).origin === location.origin) return link;
+    } catch (error) {
+      return "#";
+    }
     return "#";
   }
 

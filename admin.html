@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>Panel de edición | IG-C</title>
+  <title>Panel de edición | Ignacio Carrillo</title>
   <link rel="stylesheet" href="assets/modern.css">
+  <link rel="stylesheet" href="assets/casotransfer-admin.css">
 </head>
 <body class="admin-shell">
   <header class="admin-header">
@@ -22,6 +23,10 @@
       <section class="admin-card">
         <h2>Edición de la web</h2>
         <p class="admin-hint">Edita la portada, colaboraciones, galerías, servicios y datos de contacto. Puedes añadir, cambiar o quitar elementos y cargar imágenes o vídeos desde tu dispositivo.</p>
+        <nav class="admin-actions" aria-label="Secciones del gestor">
+          <a class="admin-btn primary" href="#casotransferEditor">Editar CasoTransfer</a>
+          <a class="admin-btn" href="#contentManager">Editar portfolio</a>
+        </nav>
         <div class="admin-actions">
           <button class="admin-btn primary" id="saveContent" type="button">Guardar cambios</button>
           <button class="admin-btn" id="previewContent" type="button">Ver cambios</button>
@@ -31,6 +36,16 @@
         </div>
       </section>
       <p class="admin-hint manager-status" id="managerStatus" role="status">Los cambios están guardados solo en este navegador hasta que se desplieguen.</p>
+      <section class="admin-card ct-admin-entry">
+        <div>
+          <p class="ct-admin-kicker">GESTOR INDEPENDIENTE</p>
+          <h2>CasoTransfer</h2>
+          <p class="admin-hint">Edita el logotipo, el icono, los textos, las imágenes y los vídeos de su página. Abre una vista previa, guarda una copia o descarga un paquete listo para incorporar al sitio.</p>
+        </div>
+        <a class="admin-btn primary" href="#casotransferAdmin">Editar CasoTransfer</a>
+      </section>
+      <p class="admin-hint" id="casotransferAdminStatus" role="status" aria-live="polite">Cargando el editor de CasoTransfer…</p>
+      <div id="casotransferAdmin"></div>
       <div id="contentManager"></div>
       <section class="admin-card">
         <h2>Publicación</h2>
@@ -42,13 +57,22 @@
         <h3>Consejo para álbumes</h3>
         <p class="admin-hint">Gestiona las fotos y vídeos de un álbum desde el propio álbum usando “Añadir foto/vídeo” en el modo edición. Aquí controlas su nombre, portada, enlace y si aparece en la web.</p>
         <div class="admin-actions">
-          <a class="admin-btn" href="GALERIA/bodas.html?edit=1">Editar fotos de bodas</a>
-          <a class="admin-btn" href="GALERIA/deportes.html?edit=1">Editar fotos de deportes</a>
+          <a class="admin-btn" href="GALERIA/deportes.html?edit=1">Deportes</a>
+          <a class="admin-btn" href="GALERIA/eventos_djs.html?edit=1">Eventos DJs</a>
+          <a class="admin-btn" href="GALERIA/eventos.html?edit=1">Eventos</a>
+          <a class="admin-btn" href="GALERIA/fauna.html?edit=1">Fauna</a>
+          <a class="admin-btn" href="GALERIA/bodas.html?edit=1">Bodas</a>
+          <a class="admin-btn" href="GALERIA/sesiones_personales.html?edit=1">Sesiones</a>
+          <a class="admin-btn" href="GALERIA/coches_transportes.html?edit=1">Coches</a>
+          <a class="admin-btn" href="GALERIA/paisajes.html?edit=1">Paisajes</a>
+          <a class="admin-btn" href="GALERIA/miarte.html?edit=1">Mi arte</a>
+          <a class="admin-btn" href="GALERIA/videos.html">Vídeos</a>
         </div>
       </section>
     </aside>
   </main>
   <script src="assets/site-content.js"></script>
   <script src="assets/admin-manager.js"></script>
+  <script src="assets/casotransfer-admin.js" defer></script>
 </body>
 </html>
