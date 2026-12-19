@@ -1,118 +1,196 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="ct-no-js">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318b66a'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='25' font-family='Arial' font-weight='700' fill='%23080a09'%3ECT%3C/text%3E%3C/svg%3E">
-  <meta name="description" content="CasoTransfer es un proyecto tecnológico en desarrollo para compartir archivos digitales. Conoce el prototipo, sus objetivos y la etapa de desarrollo prevista para verano de 2027.">
-  <meta name="theme-color" content="#080a09">
-  <meta property="og:title" content="CasoTransfer | THE NEXT WAY TO SHARE">
-  <meta property="og:description" content="Un proyecto en desarrollo para compartir archivos digitales de forma más sencilla.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090E0B">
+  <meta name="description" content="CasotTransfer es un proyecto SaaS en fase privada de desarrollo y pruebas. Grandes archivos. Grandes ideas.">
+  <meta property="og:title" content="CasotTransfer — Grandes archivos. Grandes ideas.">
+  <meta property="og:description" content="Conoce el proyecto CasotTransfer y sigue su evolución.">
   <meta property="og:type" content="website">
-  <title>CasoTransfer | THE NEXT WAY TO SHARE</title>
-  <link rel="stylesheet" href="assets/modern.css">
+  <meta property="og:url" content="https://ignaciocarrillo.es/casotransfer.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090E0B'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='25' font-family='Arial' font-weight='700' fill='%2336E5A0'%3ECT%3C/text%3E%3C/svg%3E">
+  <!-- Leave empty for the static GitHub Pages content file; only configure a public HTTPS JSON endpoint here. -->
+  <meta name="casottransfer-content-api" content="">
+  <title>CasotTransfer — Grandes archivos. Grandes ideas.</title>
+  <link rel="canonical" href="https://ignaciocarrillo.es/casotransfer.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/casottransfer.css">
 </head>
-<body class="casotransfer-page">
-  <a class="skip-link" href="#main-content">Saltar al contenido</a>
-  <header class="topbar">
-    <div class="container nav">
-      <a class="brand case-brand" href="casotransfer.html" aria-label="CasoTransfer, inicio">
-        <span class="case-mark" aria-hidden="true">CT</span>
-        <span>CasoTransfer</span>
+<body class="ct-page">
+  <a class="ct-skip" href="#contenido">Saltar al contenido</a>
+  <header class="ct-header">
+    <div class="ct-shell ct-header-inner">
+      <a class="ct-brand" href="casotransfer.html" aria-label="CasotTransfer, inicio">
+        <span class="ct-mark" data-brand-mark aria-hidden="true">CT</span>
+        <span class="ct-brand-name" data-brand-name>CasotTransfer</span>
       </a>
-      <nav class="navlinks" aria-label="Navegación principal">
-        <a href="#proyecto">El proyecto</a>
-        <a href="#objetivos">Objetivos</a>
-        <a href="#estado">Estado</a>
-        <a class="case-back-nav" href="https://ignaciocarrillo.es/">Volver a la web</a>
+      <nav class="ct-nav" id="navegacion" aria-label="Navegación principal">
+        <a href="#proyecto">Proyecto</a>
+        <a href="#universo">Universo</a>
+        <a href="#novedades">Novedades</a>
+        <a href="#preguntas">Preguntas</a>
+        <a class="ct-nav-return" href="https://ignaciocarrillo.es/">Volver a ignaciocarrillo.es</a>
       </nav>
-      <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <button class="ct-menu-button" type="button" aria-controls="navegacion" aria-expanded="false" aria-label="Abrir menú">
+        <span></span><span></span>
+      </button>
     </div>
   </header>
 
-  <main id="main-content">
-    <section class="case-hero case-hero-simple">
-      <div class="container case-hero-grid">
-        <div class="case-hero-copy">
-          <div class="eyebrow"><span class="status-dot"></span> PROTOTIPO EN DESARROLLO</div>
-          <p class="case-kicker">CASOTRANSFER <span>· COMING SOON</span></p>
-          <h1>THE NEXT WAY<br><span>TO SHARE</span></h1>
-          <p class="case-lede">Una nueva forma de enviar, recibir y compartir contenido digital.</p>
-          <p class="case-intro">Un proyecto tecnológico para hacer más sencilla la forma en que particulares, profesionales y empresas comparten archivos, fotografías, vídeos y proyectos.</p>
-          <a class="btn primary" href="https://casotransfer.ignaciocarrillo.es/" target="_blank" rel="noopener">Probar el prototipo web</a>
-          <p class="case-domain">El mismo acceso funciona desde el navegador del móvil, la tablet y el ordenador.</p>
+  <main id="contenido">
+    <section class="ct-hero" aria-labelledby="ct-title">
+      <div class="ct-shell ct-hero-layout">
+        <div class="ct-hero-copy">
+          <p class="ct-eyebrow"><span class="ct-live-dot" aria-hidden="true"></span><span data-copy="hero.status">Proyecto en desarrollo privado</span></p>
+          <h1 id="ct-title"><span class="ct-wordmark" data-brand-name>CasotTransfer</span><span class="ct-hero-tagline">Grandes archivos.<br><em>Grandes ideas.</em></span></h1>
+          <p class="ct-hero-lead" data-copy="hero.description">Una nueva mirada a la forma de compartir contenido digital. Un proyecto SaaS en fase privada de desarrollo y pruebas.</p>
+          <a class="ct-text-link" href="#proyecto">Conoce el proyecto <span aria-hidden="true">↓</span></a>
         </div>
-        <aside class="case-status-card" aria-label="Resumen del proyecto">
-          <div class="case-status-heading"><span class="status-dot"></span> EN DESARROLLO</div>
-          <p class="case-status-label">PUNTO DE PARTIDA</p>
-          <h2>Una primera base funcional</h2>
-          <p>El prototipo ya permite explorar la idea mientras el proyecto sigue en fase de pruebas, investigación y planificación.</p>
-          <div class="case-status-divider"></div>
-          <p class="case-status-label">SIGUIENTE ETAPA PREVISTA</p>
-          <strong class="case-status-date">Verano de 2027</strong>
-          <p>Inicio previsto del desarrollo intensivo. No es una fecha anunciada de lanzamiento.</p>
-        </aside>
+        <div class="ct-hero-art" role="img" aria-label="Icono CT de CasotTransfer">
+          <div class="ct-art-orbit ct-art-orbit-one"></div>
+          <div class="ct-art-orbit ct-art-orbit-two"></div>
+          <div class="ct-art-core"><span>CT</span></div>
+          <span class="ct-art-caption">CASOTTRANSFER <i>·</i> IDEAS EN MOVIMIENTO</span>
+          <span class="ct-art-index" aria-hidden="true">01</span>
+        </div>
+      </div>
+      <div class="ct-shell ct-hero-foot">
+        <span>DESARROLLO · PRUEBAS · EVOLUCIÓN</span>
+        <a href="#universo" aria-label="Desplazarse al universo CasotTransfer">DESCUBRIR <span aria-hidden="true">↘</span></a>
       </div>
     </section>
 
-    <section id="proyecto" class="case-section">
-      <div class="container case-narrative">
-        <div class="case-section-label"><span>01</span><span>EL PROYECTO</span></div>
+    <section class="ct-section ct-intro" id="proyecto" aria-labelledby="project-title">
+      <div class="ct-shell ct-intro-grid">
+        <p class="ct-section-index">01 <span>— EL PROYECTO</span></p>
+        <div class="ct-intro-copy">
+          <h2 id="project-title" data-copy="project.title">Una idea en desarrollo.<br>Un proyecto con recorrido.</h2>
+          <p data-copy="project.description">CasotTransfer nace para explorar nuevas formas de compartir contenido digital. Ahora mismo el proyecto se encuentra en una fase privada de desarrollo y pruebas.</p>
+          <p class="ct-muted" data-copy="project.disclosure">Estamos construyendo sus bases con calma. Compartiremos más información cuando podamos hacerlo de forma clara y responsable.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ct-section ct-audience" id="universo" aria-labelledby="audience-title">
+      <div class="ct-shell">
+        <div class="ct-section-heading">
+          <p class="ct-section-index">02 <span>— PARA QUIÉN</span></p>
+          <h2 id="audience-title" data-copy="audience.title">Pensado para quienes<br>crean y comparten.</h2>
+          <p class="ct-muted" data-copy="audience.description">Una propuesta que mira a distintas personas y equipos que trabajan con contenido digital.</p>
+        </div>
+        <div class="ct-audience-grid" data-content-list="audiences">
+          <article class="ct-audience-card"><span>01</span><h3>Particulares</h3><p>Personas que quieren compartir recuerdos y archivos digitales.</p></article>
+          <article class="ct-audience-card"><span>02</span><h3>Fotógrafos</h3><p>Creadores que trabajan con imágenes y entregas visuales.</p></article>
+          <article class="ct-audience-card"><span>03</span><h3>Videógrafos</h3><p>Profesionales que producen y comparten contenido audiovisual.</p></article>
+          <article class="ct-audience-card"><span>04</span><h3>Profesionales</h3><p>Personas que colaboran en proyectos y archivos de trabajo.</p></article>
+          <article class="ct-audience-card"><span>05</span><h3>Empresas</h3><p>Equipos que generan y manejan contenido digital.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="ct-section ct-showcase" id="contenidos" aria-labelledby="showcase-title">
+      <div class="ct-shell">
+        <div class="ct-section-heading ct-showcase-heading">
+          <p class="ct-section-index">03 <span>— EN PREPARACIÓN</span></p>
+          <h2 id="showcase-title" data-copy="showcase.title">Una ventana al universo CasotTransfer.</h2>
+          <p class="ct-muted" data-copy="showcase.description">Reservamos este espacio para compartir piezas audiovisuales e imágenes del proyecto cuando estén listas.</p>
+        </div>
+        <div class="ct-media-grid" data-content-list="showcase">
+          <article class="ct-media-card ct-media-large">
+            <div class="ct-media-placeholder"><span class="ct-placeholder-icon ct-play-icon" aria-hidden="true"></span><span>VÍDEO CORPORATIVO</span></div>
+            <div class="ct-media-caption"><h3>La idea detrás del proyecto</h3><p>Espacio reservado para vídeo corporativo.</p></div>
+          </article>
+          <article class="ct-media-card">
+            <div class="ct-media-placeholder"><span class="ct-placeholder-icon ct-play-icon" aria-hidden="true"></span><span>PIEZA PUBLICITARIA</span></div>
+            <div class="ct-media-caption"><h3>CasotTransfer en movimiento</h3><p>Espacio reservado para contenido publicitario.</p></div>
+          </article>
+          <article class="ct-media-card">
+            <div class="ct-media-placeholder"><span class="ct-placeholder-icon ct-person-icon" aria-hidden="true">CT</span><span>PRESENTADOR VIRTUAL</span></div>
+            <div class="ct-media-caption"><h3>Una voz para el proyecto</h3><p>Espacio reservado para futuras presentaciones.</p></div>
+          </article>
+          <article class="ct-media-card ct-media-wide">
+            <div class="ct-media-placeholder"><span class="ct-placeholder-icon ct-image-icon" aria-hidden="true"></span><span>IMÁGENES Y DEMOSTRACIONES</span></div>
+            <div class="ct-media-caption"><h3>Un primer vistazo al producto</h3><p>Las imágenes y demostraciones se incorporarán cuando puedan compartirse públicamente.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="ct-section ct-updates" id="novedades" aria-labelledby="updates-title">
+      <div class="ct-shell ct-updates-layout">
         <div>
-          <h2>Compartir archivos debería ser más sencillo.</h2>
-          <p class="case-lede">Fotografías, vídeos, documentos y proyectos digitales forman parte del día a día de personas y negocios. CasoTransfer explora nuevas formas de enviarlos, recibirlos, gestionarlos y presentarlos.</p>
-          <p>El proyecto está en sus primeras fases. Su propuesta y sus funciones seguirán evolucionando a medida que avance el desarrollo.</p>
+          <p class="ct-section-index">04 <span>— SEGUIMIENTO</span></p>
+          <h2 id="updates-title" data-copy="updates.title">Novedades, cuando haya algo que contar.</h2>
+          <p class="ct-muted" data-copy="updates.description">Este será el espacio para compartir avances que ya puedan hacerse públicos. Por ahora, el desarrollo sigue siendo privado.</p>
+        </div>
+        <div class="ct-updates-empty" data-content-list="news">
+          <span class="ct-news-mark" aria-hidden="true">CT</span>
+          <p>Estamos trabajando en el proyecto.<br><strong>Las novedades llegarán aquí.</strong></p>
+          <span class="ct-news-status"><i></i> SIN NOVEDADES PÚBLICAS</span>
         </div>
       </div>
     </section>
 
-    <section id="objetivos" class="case-section case-section-alt">
-      <div class="container">
-        <div class="case-section-label"><span>02</span><span>QUÉ QUEREMOS MEJORAR</span></div>
-        <div class="case-section-heading">
-          <h2>Una experiencia más clara<br>para compartir contenido.</h2>
-          <p>Estos son los objetivos que guían el proyecto; no representan funciones ya disponibles.</p>
-        </div>
-        <ul class="case-objectives">
-          <li>Facilitar el envío y la recepción de archivos grandes.</li>
-          <li>Presentar mejor fotografías, vídeos y trabajos profesionales.</li>
-          <li>Simplificar la gestión y la compartición de contenido.</li>
-          <li>Diseñar una experiencia accesible desde distintos dispositivos.</li>
-          <li>Tener en cuenta la privacidad y el control de la información.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="estado" class="case-section">
-      <div class="container case-narrative">
-        <div class="case-section-label"><span>03</span><span>ESTADO Y PLANES</span></div>
+    <section class="ct-section ct-community" id="participa" aria-labelledby="community-title">
+      <div class="ct-shell ct-community-grid">
         <div>
-          <h2>El prototipo es solo el comienzo.</h2>
-          <div class="case-timeline">
-            <div class="timeline-point"><span class="status-dot"></span><div><strong>Ahora</strong><p>Pruebas con una primera base funcional, investigación y planificación.</p></div></div>
-            <div class="timeline-point"><span class="status-dot"></span><div><strong>Verano de 2027</strong><p>Comienzo previsto de una etapa de desarrollo intensivo para mejorar la plataforma y ampliar sus capacidades.</p></div></div>
-          </div>
-          <p>La meta es construir el proyecto paso a paso. La fecha indicada corresponde al inicio previsto de esa etapa, no a una fecha de lanzamiento comercial.</p>
+          <p class="ct-section-index">05 <span>— PARTICIPA MÁS ADELANTE</span></p>
+          <h2 id="community-title" data-copy="community.title">Tu opinión tendrá su espacio.</h2>
+          <p class="ct-muted" data-copy="community.description">Estamos preparando una forma de recoger comentarios y, más adelante, el interés por un posible acceso anticipado.</p>
+        </div>
+        <div class="ct-community-panels">
+          <article class="ct-community-panel">
+            <div class="ct-panel-heading"><span class="ct-panel-icon" aria-hidden="true">↗</span><span class="ct-coming-soon">PRÓXIMAMENTE</span></div>
+            <h3>Feedback</h3>
+            <p>El canal de comentarios todavía no está abierto. No se envía ni se guarda ningún dato desde esta página.</p>
+            <button type="button" disabled aria-disabled="true">Canal no disponible</button>
+          </article>
+          <article class="ct-community-panel">
+            <div class="ct-panel-heading"><span class="ct-panel-icon" aria-hidden="true">＋</span><span class="ct-coming-soon">FUTURO</span></div>
+            <h3>Acceso anticipado</h3>
+            <p>La información sobre un posible acceso se publicará aquí cuando exista una convocatoria.</p>
+            <button type="button" disabled aria-disabled="true">Aviso próximamente</button>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="case-outro">
-      <div class="container">
-        <p class="eyebrow">CASOTRANSFER · PRÓXIMAMENTE</p>
-        <h2>Grandes archivos.<br>Grandes ideas.</h2>
-        <p>THE NEXT WAY TO SHARE</p>
+    <section class="ct-section ct-faq" id="preguntas" aria-labelledby="faq-title">
+      <div class="ct-shell ct-faq-layout">
+        <div class="ct-faq-intro">
+          <p class="ct-section-index">06 <span>— DUDAS</span></p>
+          <h2 id="faq-title" data-copy="faq.title">Preguntas frecuentes.</h2>
+          <p class="ct-muted">Información concreta sobre el estado actual del proyecto.</p>
+        </div>
+        <div class="ct-faq-list" data-content-list="faq">
+          <details><summary>¿Qué es CasotTransfer?<span aria-hidden="true"></span></summary><p>Es un proyecto de software SaaS que explora nuevas formas de compartir contenido digital.</p></details>
+          <details><summary>¿Ya está disponible?<span aria-hidden="true"></span></summary><p>No. Se encuentra en fase privada de desarrollo y pruebas.</p></details>
+          <details><summary>¿Cuándo se lanzará?<span aria-hidden="true"></span></summary><p>No hay una fecha de lanzamiento anunciada.</p></details>
+          <details><summary>¿Puedo apuntarme al acceso anticipado?<span aria-hidden="true"></span></summary><p>El acceso anticipado todavía no está abierto. Si se habilita, publicaremos aquí la información.</p></details>
+          <details><summary>¿Dónde puedo enviar feedback?<span aria-hidden="true"></span></summary><p>El canal de feedback aún no está disponible. Esta página no recoge ni almacena mensajes.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="ct-legal" aria-labelledby="legal-title">
+      <div class="ct-shell ct-legal-inner">
+        <div><p class="ct-section-index">07 <span>— INFORMACIÓN LEGAL</span></p><h2 id="legal-title">Pendiente de completar.</h2></div>
+        <p>La información legal se incorporará antes de habilitar servicios públicos o formularios. No se publican aquí datos legales no confirmados.</p>
       </div>
     </section>
   </main>
 
-  <footer class="case-footer">
-    <div class="container">
-      <a class="case-brand" href="casotransfer.html"><span class="case-mark" aria-hidden="true">CT</span><span>CasoTransfer</span></a>
-      <p>casotransfer.ignaciocarrillo.es</p>
-      <a class="case-back" href="https://ignaciocarrillo.es/">Volver a ignaciocarrillo.es</a>
+  <footer class="ct-footer">
+    <div class="ct-shell ct-footer-inner">
+      <a class="ct-brand" href="casotransfer.html" aria-label="CasotTransfer, inicio"><span class="ct-mark" data-brand-mark aria-hidden="true">CT</span><span class="ct-brand-name" data-brand-name>CasotTransfer</span></a>
+      <p>Grandes archivos. Grandes ideas.</p>
+      <a class="ct-footer-back" href="https://ignaciocarrillo.es/">Volver a ignaciocarrillo.es <span aria-hidden="true">↗</span></a>
+      <span class="ct-footer-copy">© <span id="ct-year">2026</span> CasotTransfer</span>
     </div>
   </footer>
-  <script src="assets/site-ui.js" defer></script>
+  <script src="assets/casottransfer.js" defer></script>
 </body>
 </html>
