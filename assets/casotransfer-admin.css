@@ -15,6 +15,9 @@
 .ct-admin-editor-heading .admin-hint { margin: 0 0 18px; }
 .ct-admin-actions { margin: 16px 0 22px; }
 .ct-admin-actions .admin-btn { font-size: 12px; }
+.ct-admin-publish-password { min-width: 220px; min-height: 38px; padding: 8px 11px; border: 1px solid #ccd4ce; border-radius: 7px; background: #fff; color: #101511; font: inherit; font-size: 12px; }
+.ct-admin-publish-password:disabled { background: #f3f5f3; cursor: not-allowed; }
+.ct-admin-actions .admin-btn:disabled { opacity: .55; cursor: not-allowed; }
 .ct-admin-group { margin: 12px 0; border: 1px solid #dfe5e0; border-radius: 11px; background: #fff; }
 .ct-admin-group>summary { padding: 15px 17px; color: #18231b; font-size: 14px; font-weight: 800; cursor: pointer; list-style: none; }
 .ct-admin-group>summary::-webkit-details-marker { display: none; }

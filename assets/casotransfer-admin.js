@@ -6,6 +6,16 @@
   const MEDIA_DB = "casotransfer-media";
   const MEDIA_STORE = "files";
   const MAX_MEDIA_BYTES = 24 * 1024 * 1024;
+  const configuredPublisherApi = document.querySelector('meta[name="casotransfer-publish-api"]')?.content.trim() || "";
+  let publisherApi = "";
+  if (configuredPublisherApi) {
+    try {
+      const url = new URL(configuredPublisherApi, location.href);
+      if (url.protocol === "https:" && !url.username && !url.password) publisherApi = url.href;
+    } catch {
+      publisherApi = "";
+    }
+  }
   const defaultsUrl = new URL("../data/casotransfer-content.json", document.currentScript.src);
   const previewUrls = new Map();
   let content;
@@ -327,6 +337,18 @@
     const saveButton = make("button", "admin-btn primary", "Guardar borrador");
     saveButton.type = "button";
     saveButton.addEventListener("click", saveDraft);
+    const publishPassword = make("input");
+    publishPassword.type = "password";
+    publishPassword.autocomplete = "current-password";
+    publishPassword.placeholder = "Contraseña de publicación";
+    publishPassword.setAttribute("aria-label", "Contraseña de publicación");
+    publishPassword.disabled = !publisherApi;
+    publishPassword.className = "ct-admin-publish-password";
+    const publishButton = make("button", "admin-btn primary", "Publicar ahora");
+    publishButton.type = "button";
+    publishButton.disabled = !publisherApi;
+    publishButton.title = publisherApi ? "" : "La publicación automática todavía no está configurada.";
+    publishButton.addEventListener("click", () => publishContent(publishPassword, publishButton));
     const previewButton = make("a", "admin-btn", "Vista previa");
     previewButton.href = "casotransfer.html?preview=1";
     previewButton.target = "_blank";
@@ -350,7 +372,7 @@
       importInput.value = "";
     });
     importButton.addEventListener("click", () => importInput.click());
-    actions.append(saveButton, previewButton, packageButton, backupButton, importButton, importInput);
+    actions.append(saveButton, publishPassword, publishButton, previewButton, packageButton, backupButton, importButton, importInput);
     section.append(actions);
 
     const branding = textSection(section, "Logotipo e icono de la aplicación", "El logotipo aparece en la cabecera y en la presentación principal. El icono aparece en la ilustración y en la pestaña del navegador. Puedes sustituir ambos desde tu dispositivo.");
@@ -439,7 +461,59 @@
     });
 
     root.append(section);
-    root.append(make("p", "admin-hint ct-admin-publish-note", "GitHub Pages es estático: guardar y previsualizar no publica cambios por sí solo. Descarga el paquete y súbelo al repositorio para publicarlo; no se guardan credenciales de GitHub en esta página."));
+    root.append(make("p", "admin-hint ct-admin-publish-note", publisherApi
+      ? "Publicar ahora envía los cambios a GitHub de forma segura; la contraseña no se guarda en este navegador. GitHub Pages actualizará la página tras el despliegue. También puedes descargar un paquete como copia."
+      : "La publicación automática aún no está configurada. Guardar y previsualizar solo afecta a este navegador; descarga el paquete y súbelo al repositorio para publicarlo."));
+  }
+
+  async function publishContent(passwordInput, publishButton) {
+    if (!publisherApi) {
+      status("La publicación automática no está configurada. Descarga el paquete para publicar los cambios.", "error");
+      return;
+    }
+    if (!passwordInput.value) {
+      status("Introduce la contraseña de publicación configurada en Cloudflare.", "error");
+      passwordInput.focus();
+      return;
+    }
+
+    publishButton.disabled = true;
+    status("Publicando contenido en GitHub…");
+    try {
+      saveDraft();
+      const body = new FormData();
+      body.append("content", JSON.stringify(content));
+      for (const id of referencedIds(content)) {
+        const blob = await readMedia(id);
+        if (!blob) throw new Error(`No se encontró el archivo ${id}. Vuelve a seleccionarlo desde el editor.`);
+        body.append(`media:${id}`, blob, `${id}.${mediaExtension(blob)}`);
+      }
+
+      const response = await fetch(publisherApi, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${passwordInput.value}` },
+        body
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || `Error HTTP ${response.status} al publicar.`);
+      status("Cambios publicados en GitHub. La página pública se actualizará cuando termine el despliegue.", "success");
+    } catch (error) {
+      status(`No se pudo publicar: ${error.message}`, "error");
+    } finally {
+      passwordInput.value = "";
+      publishButton.disabled = false;
+    }
+  }
+
+  function mediaExtension(blob) {
+    return {
+      "image/webp": "webp",
+      "image/png": "png",
+      "image/jpeg": "jpg",
+      "video/mp4": "mp4",
+      "video/webm": "webm",
+      "video/quicktime": "mov"
+    }[blob.type] || "bin";
   }
 
   function saveDraft() {
