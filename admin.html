@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>Panel de edición | IG-C</title>
+  <title>Panel de edición | Ignacio Carrillo</title>
   <link rel="stylesheet" href="assets/modern.css">
+  <link rel="stylesheet" href="assets/casotransfer-admin.css">
 </head>
 <body class="admin-shell">
   <header class="admin-header">
@@ -22,6 +23,10 @@
       <section class="admin-card">
         <h2>Edición de la web</h2>
         <p class="admin-hint">Edita la portada, colaboraciones, galerías, servicios y datos de contacto. Puedes añadir, cambiar o quitar elementos y cargar imágenes o vídeos desde tu dispositivo.</p>
+        <nav class="admin-actions" aria-label="Secciones del gestor">
+          <a class="admin-btn primary" href="#casotransferEditor">Editar CasoTransfer</a>
+          <a class="admin-btn" href="#contentManager">Editar portfolio</a>
+        </nav>
         <div class="admin-actions">
           <button class="admin-btn primary" id="saveContent" type="button">Guardar cambios</button>
           <button class="admin-btn" id="previewContent" type="button">Ver cambios</button>
@@ -31,6 +36,16 @@
         </div>
       </section>
       <p class="admin-hint manager-status" id="managerStatus" role="status">Los cambios están guardados solo en este navegador hasta que se desplieguen.</p>
+      <section class="admin-card ct-admin-entry">
+        <div>
+          <p class="ct-admin-kicker">GESTOR INDEPENDIENTE</p>
+          <h2>CasoTransfer</h2>
+          <p class="admin-hint">Edita el logotipo, el icono, los textos, las imágenes y los vídeos de su página. Abre una vista previa, guarda una copia o descarga un paquete listo para incorporar al sitio.</p>
+        </div>
+        <a class="admin-btn primary" href="#casotransferAdmin">Editar CasoTransfer</a>
+      </section>
+      <p class="admin-hint" id="casotransferAdminStatus" role="status" aria-live="polite">Cargando el editor de CasoTransfer…</p>
+      <div id="casotransferAdmin"></div>
       <div id="contentManager"></div>
       <section class="admin-card">
         <h2>Publicación</h2>
@@ -50,5 +65,6 @@
   </main>
   <script src="assets/site-content.js"></script>
   <script src="assets/admin-manager.js"></script>
+  <script src="assets/casotransfer-admin.js" defer></script>
 </body>
 </html>

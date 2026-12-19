@@ -5,8 +5,11 @@
 
   const nav = document.querySelector(".ct-nav");
   const menuButton = document.querySelector(".ct-menu-button");
-  const localContentUrl = new URL("../data/casottransfer-content.json", document.currentScript.src);
-  const apiEndpoint = document.querySelector('meta[name="casottransfer-content-api"]')?.content.trim();
+  const localContentUrl = new URL("../data/casotransfer-content.json", document.currentScript.src);
+  const apiEndpoint = document.querySelector('meta[name="casotransfer-content-api"]')?.content.trim();
+  const isPreview = new URLSearchParams(location.search).get("preview") === "1";
+  const previewKey = "ct-landing-content";
+  const objectUrls = new Set();
 
   function closeMenu() {
     nav?.classList.remove("ct-nav-open");
@@ -48,6 +51,37 @@
     }
   }
 
+  function localMedia(id) {
+    if (!isPreview || !id || !window.indexedDB) return Promise.resolve(null);
+    return new Promise((resolve) => {
+      const request = indexedDB.open("casotransfer-media", 1);
+      request.onupgradeneeded = () => request.result.createObjectStore("files");
+      request.onerror = () => resolve(null);
+      request.onsuccess = () => {
+        const db = request.result;
+        const read = db.transaction("files").objectStore("files").get(id);
+        read.onsuccess = () => {
+          const blob = read.result;
+          db.close();
+          if (!blob) return resolve(null);
+          const url = URL.createObjectURL(blob);
+          objectUrls.add(url);
+          resolve(url);
+        };
+        read.onerror = () => {
+          db.close();
+          resolve(null);
+        };
+      };
+    });
+  }
+
+  async function resolveMediaUrl(value) {
+    if (typeof value !== "string") return null;
+    if (value.startsWith("ct-local:")) return localMedia(value.slice("ct-local:".length));
+    return safeMediaUrl(value);
+  }
+
   function make(tag, className, text) {
     const element = document.createElement(tag);
     if (className) element.className = className;
@@ -70,15 +104,15 @@
     if (fragment.childElementCount) list.replaceChildren(fragment);
   }
 
-  function renderShowcase(items) {
+  async function renderShowcase(items) {
     if (!Array.isArray(items) || !items.length) return;
     const list = document.querySelector('[data-content-list="showcase"]');
     if (!list) return;
     const fragment = document.createDocumentFragment();
-    items.forEach((item) => {
-      if (typeof item?.title !== "string" || typeof item?.description !== "string") return;
+    for (const item of items) {
+      if (typeof item?.title !== "string" || typeof item?.description !== "string") continue;
       const card = make("article", `ct-media-card${item.featured ? " ct-media-large" : ""}${item.wide ? " ct-media-wide" : ""}`);
-      const mediaUrl = safeMediaUrl(item.src);
+      const mediaUrl = await resolveMediaUrl(item.src);
       if (mediaUrl && item.kind === "image") {
         const image = make("img", "ct-media-item-image");
         image.src = mediaUrl;
@@ -92,7 +126,8 @@
         video.setAttribute("aria-label", item.title);
         const source = document.createElement("source");
         source.src = mediaUrl;
-        source.type = "video/mp4";
+        const extension = item.src.split(/[?#]/)[0].split(".").pop().toLowerCase();
+        source.type = { webm: "video/webm", mov: "video/quicktime" }[extension] || "video/mp4";
         video.append(source);
         card.append(video);
       } else {
@@ -108,7 +143,7 @@
       caption.append(make("h3", "", item.title), make("p", "", item.description));
       card.append(caption);
       fragment.append(card);
-    });
+    }
     if (fragment.childElementCount) list.replaceChildren(fragment);
   }
 
@@ -144,44 +179,42 @@
     if (fragment.childElementCount) list.replaceChildren(fragment);
   }
 
-  function renderBranding(branding) {
+  async function renderBranding(branding) {
     if (!branding || typeof branding !== "object" || Array.isArray(branding)) return;
     if (typeof branding.name === "string" && branding.name.trim()) {
       document.querySelectorAll("[data-brand-name]").forEach((element) => {
         element.textContent = branding.name;
       });
+      document.title = `${branding.name} — Grandes archivos. Grandes ideas.`;
       document.querySelectorAll(".ct-brand").forEach((element) => {
         element.setAttribute("aria-label", `${branding.name} — inicio`);
       });
     }
 
-    const markUrl = safeMediaUrl(branding.markUrl);
+    const markUrl = await resolveMediaUrl(branding.markUrl);
     if (markUrl) {
-      document.querySelectorAll("[data-brand-mark]").forEach((mark) => {
-        const image = make("img", "ct-brand-mark-image");
-        image.src = markUrl;
-        image.alt = "";
-        image.setAttribute("aria-hidden", "true");
-        mark.replaceChildren(image);
+      document.querySelectorAll("[data-brand-mark], [data-app-icon]").forEach((mark) => {
+        mark.style.backgroundImage = `url("${markUrl}")`;
+        mark.textContent = "";
       });
     }
 
-    const logoUrl = safeMediaUrl(branding.logoUrl);
+    const logoUrl = await resolveMediaUrl(branding.logoUrl);
     if (logoUrl) {
-      document.querySelectorAll(".ct-brand-name").forEach((wordmark) => {
-        const image = make("img", "ct-wordmark-image");
+      document.querySelectorAll("[data-brand-name]").forEach((wordmark) => {
+        const image = make("img", `ct-wordmark-image ${wordmark.className}`);
         image.src = logoUrl;
-        image.alt = "";
+        image.alt = `${branding.name || "CasoTransfer"} — logotipo`;
         wordmark.replaceWith(image);
       });
     }
   }
 
-  function applyContent(content) {
+  async function applyContent(content) {
     if (!content || typeof content !== "object" || Array.isArray(content)) {
-      throw new TypeError("El contenido de CasotTransfer debe ser un objeto JSON.");
+      throw new TypeError("El contenido de CasoTransfer debe ser un objeto JSON.");
     }
-    renderBranding(content.branding);
+    await renderBranding(content.branding);
     if (content.copy && typeof content.copy === "object" && !Array.isArray(content.copy)) {
       document.querySelectorAll("[data-copy]").forEach((element) => {
         const key = element.dataset.copy;
@@ -189,7 +222,7 @@
       });
     }
     renderAudiences(content.audiences);
-    renderShowcase(content.showcase);
+    await renderShowcase(content.showcase);
     renderNews(content.news);
     renderFaq(content.faq);
     document.querySelectorAll(".ct-reveal").forEach((element) => observer?.observe(element));
@@ -218,21 +251,33 @@
 
   enableReveals();
 
-  const configuredUrl = apiEndpoint ? safeMediaUrl(apiEndpoint) : null;
-  if (apiEndpoint && !configuredUrl) {
-    console.error("CasotTransfer: el endpoint de contenido debe usar HTTPS.");
+  async function loadContent() {
+    if (isPreview) {
+      const draft = localStorage.getItem(previewKey);
+      if (draft) {
+        await applyContent(JSON.parse(draft));
+        return;
+      }
+    }
+
+    const configuredUrl = apiEndpoint ? safeMediaUrl(apiEndpoint) : null;
+    if (apiEndpoint && !configuredUrl) {
+      console.error("CasoTransfer: el endpoint de contenido debe usar HTTPS.");
+    }
+    const contentUrl = configuredUrl || localContentUrl.href;
+    const response = await fetch(contentUrl, {
+      headers: { Accept: "application/json" },
+      credentials: new URL(contentUrl).origin === location.origin ? "same-origin" : "omit",
+      cache: "no-store"
+    });
+    if (!response.ok) throw new Error(`Error HTTP ${response.status} al cargar el contenido.`);
+    await applyContent(await response.json());
   }
-  // This public reader never writes content or carries admin credentials; privileged editing belongs on the server.
-  const contentUrl = configuredUrl || localContentUrl.href;
-  fetch(contentUrl, {
-    headers: { Accept: "application/json" },
-    credentials: new URL(contentUrl).origin === location.origin ? "same-origin" : "omit",
-    cache: "no-store"
-  })
-    .then((response) => {
-      if (!response.ok) throw new Error(`Error HTTP ${response.status} al cargar el contenido.`);
-      return response.json();
-    })
-    .then(applyContent)
-    .catch((error) => console.error("CasotTransfer: no se pudo cargar el contenido remoto; se mantiene el contenido estático.", error));
+
+  loadContent().catch((error) => {
+    console.error("CasoTransfer: no se pudo cargar el contenido; se mantiene la versión estática.", error);
+  });
+  window.addEventListener("pagehide", () => {
+    objectUrls.forEach((url) => URL.revokeObjectURL(url));
+  }, { once: true });
 })();

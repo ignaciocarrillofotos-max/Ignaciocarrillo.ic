@@ -48,9 +48,18 @@ body.ct-page {
   background: var(--ct-green); color: var(--ct-bg); font-size: 13px; font-weight: 700;
   letter-spacing: -.08em;
 }
-.ct-brand-mark-image { display: block; width: 100%; height: 100%; border-radius: inherit; object-fit: contain; }
+.ct-mark.ct-custom-icon {
+  overflow: hidden;
+  background-color: #09140e;
+  background-position: 50% 8%;
+  background-repeat: no-repeat;
+  background-size: 160% auto;
+  color: transparent;
+}
 .ct-brand-name { font-size: 14px; font-weight: 700; letter-spacing: -.045em; }
 .ct-wordmark-image { display: block; width: auto; max-width: 180px; max-height: 34px; object-fit: contain; }
+.ct-brand .ct-wordmark-image { max-width: 150px; max-height: 35px; }
+.ct-hero-copy .ct-wordmark-image { max-width: min(390px, 100%); max-height: 68px; margin-bottom: 14px; }
 .ct-nav { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 32px); }
 .ct-nav a { color: #d1d9d4; font-size: 11px; font-weight: 600; transition: color .2s ease; }
 .ct-nav a:hover, .ct-nav a:focus-visible { color: var(--ct-green); }
@@ -105,7 +114,11 @@ body.ct-page {
   box-shadow: 0 0 90px rgba(54,229,160,.12), inset 0 0 32px rgba(54,229,160,.08);
   transform: rotate(-8deg);
 }
-.ct-art-core span { color: var(--ct-green); font-size: 44px; font-weight: 600; letter-spacing: -.12em; transform: rotate(8deg); }
+.ct-art-core .ct-icon-artwork {
+  display: block; width: 100%; height: 100%; border-radius: inherit;
+  background-color: #09140e; background-position: 50% 8%; background-repeat: no-repeat;
+  background-size: 160% auto;
+}
 .ct-art-caption { position: absolute; bottom: 72px; color: #93a198; font-size: 8px; font-weight: 700; letter-spacing: .18em; }
 .ct-art-caption i { padding-inline: 8px; color: var(--ct-green); font-style: normal; }
 .ct-art-index { position: absolute; top: 38px; right: 20px; color: rgba(255,255,255,.18); font-size: 11px; letter-spacing: .15em; }
@@ -251,7 +264,7 @@ body.ct-page {
   .ct-art-orbit { width: min(68%, 280px); }
   .ct-art-orbit-two { width: min(54%, 225px); }
   .ct-art-core { width: 96px; border-radius: 28px; }
-  .ct-art-core span { font-size: 34px; }
+  .ct-art-core .ct-icon-artwork { background-size: 160% auto; }
   .ct-art-caption { bottom: 25px; font-size: 7px; }
   .ct-art-index { top: 12px; right: 20px; }
   .ct-hero-foot { padding-bottom: 21px; font-size: 7px; letter-spacing: .1em; }

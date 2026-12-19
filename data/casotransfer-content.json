@@ -1,18 +1,18 @@
 {
   "branding": {
-    "name": "CasotTransfer",
-    "markUrl": "",
-    "logoUrl": ""
+    "name": "CasoTransfer",
+    "markUrl": "assets/casotransfer-icon.jpeg",
+    "logoUrl": "assets/casotransfer-logo.png"
   },
   "copy": {
     "hero.status": "Proyecto en desarrollo privado",
     "hero.description": "Una nueva mirada a la forma de compartir contenido digital. Un proyecto SaaS en fase privada de desarrollo y pruebas.",
     "project.title": "Una idea en desarrollo.\nUn proyecto con recorrido.",
-    "project.description": "CasotTransfer nace para explorar nuevas formas de compartir contenido digital. Ahora mismo el proyecto se encuentra en una fase privada de desarrollo y pruebas.",
+    "project.description": "CasoTransfer nace para explorar nuevas formas de compartir contenido digital. Ahora mismo el proyecto se encuentra en una fase privada de desarrollo y pruebas.",
     "project.disclosure": "Estamos construyendo sus bases con calma. Compartiremos más información cuando podamos hacerlo de forma clara y responsable.",
     "audience.title": "Pensado para quienes\ncrean y comparten.",
     "audience.description": "Una propuesta que mira a distintas personas y equipos que trabajan con contenido digital.",
-    "showcase.title": "Una ventana al universo CasotTransfer.",
+    "showcase.title": "Una ventana al universo CasoTransfer.",
     "showcase.description": "Reservamos este espacio para compartir piezas audiovisuales e imágenes del proyecto cuando estén listas.",
     "updates.title": "Novedades, cuando haya algo que contar.",
     "updates.description": "Este será el espacio para compartir avances que ya puedan hacerse públicos. Por ahora, el desarrollo sigue siendo privado.",
@@ -37,7 +37,7 @@
     },
     {
       "kind": "video",
-      "title": "CasotTransfer en movimiento",
+      "title": "CasoTransfer en movimiento",
       "description": "Espacio reservado para contenido publicitario.",
       "label": "PIEZA PUBLICITARIA"
     },
@@ -58,7 +58,7 @@
   "news": [],
   "faq": [
     {
-      "question": "¿Qué es CasotTransfer?",
+      "question": "¿Qué es CasoTransfer?",
       "answer": "Es un proyecto de software SaaS que explora nuevas formas de compartir contenido digital."
     },
     {
