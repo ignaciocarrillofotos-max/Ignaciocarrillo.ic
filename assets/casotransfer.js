@@ -197,6 +197,8 @@
         mark.style.backgroundImage = `url("${markUrl}")`;
         mark.textContent = "";
       });
+      const favicon = document.querySelector('link[rel="icon"]');
+      if (favicon) favicon.href = markUrl;
     }
 
     const logoUrl = await resolveMediaUrl(branding.logoUrl);

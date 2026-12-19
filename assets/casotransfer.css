@@ -51,7 +51,7 @@ body.ct-page {
 .ct-mark.ct-custom-icon {
   overflow: hidden;
   background-color: #09140e;
-  background-position: 50% 8%;
+  background-position: 50% 0;
   background-repeat: no-repeat;
   background-size: 160% auto;
   color: transparent;
@@ -116,7 +116,7 @@ body.ct-page {
 }
 .ct-art-core .ct-icon-artwork {
   display: block; width: 100%; height: 100%; border-radius: inherit;
-  background-color: #09140e; background-position: 50% 8%; background-repeat: no-repeat;
+  background-color: #09140e; background-position: 50% 0; background-repeat: no-repeat;
   background-size: 160% auto;
 }
 .ct-art-caption { position: absolute; bottom: 72px; color: #93a198; font-size: 8px; font-weight: 700; letter-spacing: .18em; }

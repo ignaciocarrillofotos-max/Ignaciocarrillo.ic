@@ -353,7 +353,7 @@
     actions.append(saveButton, previewButton, packageButton, backupButton, importButton, importInput);
     section.append(actions);
 
-    const branding = textSection(section, "Logotipo e icono de la aplicación", "El logotipo aparece en la cabecera. El icono de la segunda imagen se usa como icono de la app. Puedes sustituirlos por una imagen de tu dispositivo.");
+    const branding = textSection(section, "Logotipo e icono de la aplicación", "El logotipo aparece en la cabecera y en la presentación principal. El icono aparece en la ilustración y en la pestaña del navegador. Puedes sustituir ambos desde tu dispositivo.");
     field(branding, "Nombre de marca", content.branding.name, (value) => { content.branding.name = value; });
     mediaEditor(branding, {
       label: "Logotipo horizontal",

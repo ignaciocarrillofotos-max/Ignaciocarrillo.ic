@@ -2,7 +2,7 @@
   "branding": {
     "name": "CasoTransfer",
     "markUrl": "assets/casotransfer-icon.jpeg",
-    "logoUrl": "assets/casotransfer-logo.png"
+    "logoUrl": "assets/casotransfer-wordmark.svg"
   },
   "copy": {
     "hero.status": "Proyecto en desarrollo privado",
