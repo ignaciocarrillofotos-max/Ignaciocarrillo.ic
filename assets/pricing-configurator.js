@@ -29,6 +29,14 @@
     return value !== null && value !== "" && Number.isFinite(price) && price >= 0 ? price : null;
   }
 
+  function quantityUnit(item) {
+    return ["por hora", "por día", "por km", "por unidad"].includes((item.unit || "").trim().toLowerCase());
+  }
+
+  function addOnLabel(item, quantity) {
+    return `${item.name}${quantityUnit(item) ? ` (${quantity} ${item.unit})` : ""}`;
+  }
+
   function makeField(labelText, control) {
     const label = element("label", "pricing-field");
     label.append(element("span", "", labelText), control);
@@ -113,6 +121,11 @@
           copy.append(element("span", "", pack.description || ""));
           const price = validPrice(pack.price);
           copy.append(element("b", "pricing-package-price", price === null ? "A consultar" : `${euro.format(price)} · desde`));
+          const meta = [
+            pack.duration ? `Cobertura: ${pack.duration}` : "",
+            pack.includesVideoEditing ? "Edición de vídeo incluida" : "Sin edición de vídeo"
+          ].filter(Boolean);
+          copy.append(element("small", "pricing-package-meta", meta.join(" · ")));
           card.append(radio, copy);
           packageList.append(card);
         });
@@ -165,6 +178,7 @@
         const checkbox = element("input");
         checkbox.type = "checkbox";
         checkbox.checked = state.addOns.has(item.id);
+        row.classList.toggle("is-selected", checkbox.checked);
         checkbox.addEventListener("change", () => {
           if (checkbox.checked) state.addOns.set(item.id, state.addOns.get(item.id) || 1);
           else state.addOns.delete(item.id);
@@ -173,20 +187,22 @@
         });
         const copy = element("span", "pricing-addon-copy");
         copy.append(element("strong", "", item.name));
-        copy.append(element("small", "", item.unit ? ` ${item.unit}` : ""));
+        copy.append(element("small", "", [item.unit, item.description].filter(Boolean).join(" · ")));
         const price = validPrice(item.price);
         copy.append(element("b", "", price === null ? "A consultar" : `${euro.format(price)}${item.unit ? ` / ${item.unit}` : ""}`));
         row.append(checkbox, copy);
 
-        if (item.unit === "por hora") {
+        if (quantityUnit(item)) {
           const quantity = element("input", "pricing-quantity");
           quantity.type = "number";
           quantity.min = "1";
-          quantity.step = "1";
+          quantity.step = item.unit.trim().toLowerCase() === "por hora" ? "0.5" : "1";
           quantity.value = String(state.addOns.get(item.id) || 1);
-          quantity.setAttribute("aria-label", `Horas de ${item.name}`);
+          quantity.setAttribute("aria-label", `Cantidad ${item.unit} de ${item.name}`);
           quantity.addEventListener("input", () => {
-            const amount = Math.max(1, Math.floor(Number(quantity.value) || 1));
+            const step = Number(quantity.step);
+            const amount = Math.max(1, Math.ceil((Number(quantity.value) || 1) / step) * step);
+            quantity.value = String(amount);
             state.addOns.set(item.id, amount);
             if (checkbox.checked) updateSummary();
           });
@@ -211,6 +227,8 @@
         const price = validPrice(pack?.price);
         lines.append(breakdownLine(pack?.name || "Cobertura", price === null ? "A consultar" : euro.format(price)));
         lines.append(breakdownLine("Tipo de evento", state.eventType));
+        lines.append(breakdownLine("Duración incluida", pack?.duration || "A confirmar"));
+        lines.append(breakdownLine("Edición de vídeo", pack?.includesVideoEditing ? "Incluida" : "No incluida"));
         if (price === null) needsQuote = true;
         else total += price;
       } else {
@@ -226,7 +244,7 @@
         const price = validPrice(item.price);
         const quantity = state.addOns.get(item.id) || 1;
         const lineAmount = price === null ? null : price * quantity;
-        const label = `${item.name}${item.unit === "por hora" ? ` (${quantity} h)` : ""}`;
+        const label = addOnLabel(item, quantity);
         lines.append(breakdownLine(label, lineAmount === null ? "A consultar" : euro.format(lineAmount)));
         selectedNames.push(label);
         if (lineAmount === null) needsQuote = true;
@@ -245,6 +263,9 @@
         "Hola, quiero pedir presupuesto.",
         `Servicio: ${state.kind === "event" ? `Evento (${state.eventType})` : `Vídeo corporativo / demostración (${state.projectType})`}`,
         state.kind === "event" ? `Cobertura: ${pricing.packages.find((item) => item.id === state.packageId)?.name || "por definir"}` : "",
+        state.kind === "event" && pricing.packages.find((item) => item.id === state.packageId)?.duration
+          ? `Duración incluida: ${pricing.packages.find((item) => item.id === state.packageId).duration}`
+          : "",
         selectedNames.length ? `Extras: ${selectedNames.join(", ")}` : "",
         state.kind === "corporate" && state.projectDetails.trim() ? `Proyecto: ${state.projectDetails.trim()}` : "",
         `Orientativo: ${totalLabel}`

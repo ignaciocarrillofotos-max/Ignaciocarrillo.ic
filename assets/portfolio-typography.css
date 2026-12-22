@@ -51,3 +51,260 @@
     line-height: 1.8;
   }
 }
+
+.portfolio-home {
+  background:
+    radial-gradient(ellipse at 82% 4%, rgba(24, 182, 106, .075), transparent 34rem),
+    #080a09;
+  font-family: "Montserrat", Inter, ui-sans-serif, sans-serif;
+}
+
+.portfolio-home section {
+  padding-block: clamp(64px, 8vw, 112px);
+}
+
+.portfolio-home .topbar {
+  background: rgba(7, 12, 9, .78);
+  border-bottom-color: rgba(116, 190, 145, .14);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .14);
+}
+
+.portfolio-home .navlinks {
+  gap: clamp(8px, 1.15vw, 17px);
+  font-size: 10px;
+  letter-spacing: .075em;
+}
+
+.portfolio-home .navlinks a {
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition: color .2s ease, background .2s ease, border-color .2s ease;
+}
+
+.portfolio-home .navlinks a:hover,
+.portfolio-home .navlinks a:focus-visible {
+  border-color: rgba(24, 182, 106, .24);
+  background: rgba(24, 182, 106, .08);
+  color: #b7f1cf;
+}
+
+.portfolio-home .hero {
+  min-height: min(820px, 94svh);
+  background:
+    radial-gradient(ellipse at 72% 45%, rgba(20, 118, 68, .18), transparent 36rem),
+    linear-gradient(180deg, rgba(11, 16, 13, .58), rgba(8, 10, 9, .8)),
+    url("../FOTOSVIDEOS/Ignaciocarrillo.IC/DSC08951.jpg") center 38% / cover no-repeat;
+}
+
+.portfolio-home .hero:after {
+  background:
+    linear-gradient(90deg, rgba(6, 10, 7, .91), rgba(6, 10, 7, .48) 56%, rgba(6, 10, 7, .66)),
+    linear-gradient(0deg, #080a09 0, transparent 38%);
+}
+
+.portfolio-home .hero-content { max-width: 940px; }
+.portfolio-home .hero .eyebrow { letter-spacing: .2em; }
+.portfolio-home .hero p { max-width: 650px; color: #d4dfd7; }
+
+.portfolio-home .btn {
+  min-height: 48px;
+  padding-inline: 21px;
+  border-radius: 999px;
+  letter-spacing: .065em;
+}
+
+.portfolio-home .section-head { margin-bottom: clamp(24px, 4vw, 42px); }
+.portfolio-home .section-head .muted { max-width: 500px; }
+
+.portfolio-home .client,
+.portfolio-home .service,
+.portfolio-home .media-card,
+.portfolio-home .contact-card {
+  border-color: rgba(194, 224, 204, .13);
+  border-radius: 20px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .16);
+}
+
+.portfolio-home .client,
+.portfolio-home .service,
+.portfolio-home .media-card {
+  transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+}
+
+.portfolio-home .client:hover,
+.portfolio-home .service:hover,
+.portfolio-home .media-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(24, 182, 106, .52);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, .28);
+}
+
+.portfolio-home .media-card,
+.portfolio-home .service { overflow: hidden; }
+.portfolio-home .media-open img,
+.portfolio-home .media-open video,
+.portfolio-home .service img,
+.portfolio-home .service video { transition: transform .55s cubic-bezier(.2,.7,.2,1); }
+.portfolio-home .service:hover img,
+.portfolio-home .service:hover video { transform: scale(1.035); }
+
+.portfolio-home #about {
+  background: radial-gradient(ellipse at 12% 35%, rgba(24, 182, 106, .065), transparent 36rem);
+}
+
+.portfolio-home #colaboraciones {
+  border-top: 1px solid rgba(115, 185, 143, .08);
+  background: linear-gradient(180deg, rgba(14, 20, 16, .55), transparent 70%);
+}
+
+.portfolio-home #servicios {
+  background: radial-gradient(ellipse at 90% 50%, rgba(24, 182, 106, .055), transparent 36rem);
+}
+
+.portfolio-home #contacto {
+  border-top: 1px solid rgba(115, 185, 143, .1);
+  background: linear-gradient(180deg, rgba(13, 19, 15, .55), rgba(8, 10, 9, .8));
+}
+
+.portfolio-home .section-head .eyebrow {
+  margin-bottom: 10px;
+}
+
+.portfolio-home .section-head .muted {
+  font-size: 13px;
+}
+
+.portfolio-home .client {
+  padding: 16px;
+}
+
+.portfolio-home .client>img:first-child {
+  border-radius: 12px;
+}
+
+.portfolio-home .client-logo {
+  height: 48px;
+  margin-block: 18px 12px;
+}
+
+.portfolio-home .service {
+  min-height: 330px;
+}
+
+.portfolio-home .service img,
+.portfolio-home .service video {
+  min-height: 330px;
+}
+
+.portfolio-home .service .overlay {
+  padding: 24px;
+}
+
+.portfolio-home .service h3 {
+  font-size: 20px;
+}
+
+.portfolio-home .service p {
+  max-width: 290px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.portfolio-home .contact-card {
+  padding: 24px;
+}
+
+.portfolio-home .contact-card h3 {
+  margin-top: 0;
+  font-size: 10px;
+  letter-spacing: .15em;
+}
+
+.portfolio-home #packs {
+  border-block: 1px solid rgba(115, 185, 143, .12);
+  background:
+    radial-gradient(ellipse at 10% 12%, rgba(24, 182, 106, .13), transparent 33rem),
+    radial-gradient(ellipse at 95% 85%, rgba(24, 182, 106, .07), transparent 30rem),
+    #0a0e0b;
+}
+
+.portfolio-home .pricing-form,
+.portfolio-home .pricing-summary {
+  border-color: rgba(166, 218, 183, .16);
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(20, 28, 22, .96), rgba(12, 17, 13, .98));
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .24);
+}
+
+.portfolio-home .pricing-summary {
+  border-color: rgba(24, 182, 106, .32);
+  background:
+    radial-gradient(ellipse at 90% 0, rgba(24, 182, 106, .11), transparent 18rem),
+    linear-gradient(145deg, #121a14, #0b100c);
+}
+
+.portfolio-home .pricing-package,
+.portfolio-home .pricing-addon {
+  border-color: rgba(183, 212, 192, .15);
+  border-radius: 15px;
+  background: rgba(7, 12, 9, .6);
+}
+
+.portfolio-home .pricing-package:hover,
+.portfolio-home .pricing-package.is-selected,
+.portfolio-home .pricing-addon.is-selected {
+  border-color: rgba(57, 210, 125, .78);
+  background: linear-gradient(145deg, rgba(17, 64, 37, .5), rgba(9, 17, 11, .88));
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .18);
+}
+
+.portfolio-home .pricing-field select,
+.portfolio-home .pricing-field textarea,
+.portfolio-home .pricing-quantity {
+  border-color: rgba(183, 212, 192, .18);
+  border-radius: 12px;
+  background-color: #090e0b;
+}
+
+.portfolio-home .pricing-contact {
+  min-height: 54px;
+  border-radius: 14px;
+  background: linear-gradient(110deg, #28cf7a, #16a65d);
+  box-shadow: 0 12px 30px rgba(20, 158, 85, .2);
+}
+
+.portfolio-home .contact-card {
+  background: linear-gradient(145deg, #121713, #0e120f);
+}
+
+.portfolio-home .footer {
+  border-top: 1px solid rgba(115, 185, 143, .14);
+  background: linear-gradient(180deg, #0b0f0c, #070907);
+}
+
+@media (max-width: 950px) {
+  .portfolio-home .navlinks a { padding: 12px 14px; border-radius: 10px; }
+  .portfolio-home .navlinks a:hover,
+  .portfolio-home .navlinks a:focus-visible { background: rgba(24, 182, 106, .09); }
+}
+
+@media (max-width: 600px) {
+  .portfolio-home section { padding-block: 60px; }
+  .portfolio-home .hero { min-height: 82svh; }
+  .portfolio-home .hero h1 { font-size: clamp(40px, 12vw, 54px); }
+  .portfolio-home .section-head h2 { font-size: clamp(30px, 9vw, 40px); }
+  .portfolio-home .pricing-summary { padding: 20px; }
+  .portfolio-home .service,
+  .portfolio-home .service img,
+  .portfolio-home .service video { min-height: 280px; }
+  .portfolio-home .client { padding: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-home .client,
+  .portfolio-home .service,
+  .portfolio-home .media-card,
+  .portfolio-home .media-open img,
+  .portfolio-home .media-open video { transition: none; }
+}

@@ -148,6 +148,7 @@
 
   function renderSimpleList(collection, title, labels, fields, createItem) {
     const section = make("section", "admin-card manager-section");
+    section.id = `manager-${collection}`;
     const header = make("div", "manager-title");
     header.append(make("h2", "", title));
     const add = make("button", "admin-btn primary", "Añadir");
@@ -193,23 +194,91 @@
   }
 
   function renderPricing() {
+    const formatEuro = (amount) => amount == null
+      ? "A consultar"
+      : new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(amount);
     const section = make("section", "admin-card manager-section");
+    section.id = "manager-pricing";
     section.append(make("h2", "", "Precios y presupuestos"));
-    section.append(make("p", "admin-hint", "Edita los precios de los packs y las partidas adicionales. Deja un importe vacío cuando quieras que se indique «A consultar». Guarda los cambios y usa la vista previa; para publicarlos, exporta la copia y despliega los cambios del portfolio."));
+    section.append(make("p", "admin-hint", "Mantén aquí tus tarifas de referencia: cada pack tiene precio, tiempo y edición incluida; las partidas variables se cobran por hora, día, servicio u otra unidad. Deja el precio vacío para que el cliente vea «A consultar»."));
+
+    const overview = make("div", "pricing-admin-overview");
+    const overviewCards = new Map();
+    content.pricing.packages.forEach((pack) => {
+      const card = make("div", "pricing-admin-stat");
+      const name = make("span", "", pack.name || "Pack");
+      const price = make("strong", "", formatEuro(pack.price));
+      card.append(name, price);
+      overview.append(card);
+      overviewCards.set(pack.id, { name, price });
+    });
+    section.append(overview);
+
+    const packagesHeader = make("div", "manager-title pricing-admin-title");
+    packagesHeader.append(make("h3", "", "Packs de eventos"));
+    const addPackage = make("button", "admin-btn primary", "Añadir pack");
+    addPackage.type = "button";
+    addPackage.addEventListener("click", () => {
+      content.pricing.packages.push({
+        id: makeId("pack"),
+        name: "Nuevo pack",
+        price: null,
+        duration: "",
+        includesVideoEditing: false,
+        description: "",
+        includes: []
+      });
+      render();
+    });
+    packagesHeader.append(addPackage);
+    section.append(packagesHeader);
 
     content.pricing.packages.forEach((pack, index) => {
       const details = make("details", "manager-item");
-      details.append(make("summary", "", pack.name || `Pack ${index + 1}`));
+      const summary = make("summary", "pricing-admin-summary");
+      const summaryName = make("span", "", pack.name || `Pack ${index + 1}`);
+      const summaryMeta = make("span", "pricing-admin-meta");
+      const updateSummaryMeta = () => {
+        summaryMeta.textContent = [
+          pack.duration ? `Cobertura ${pack.duration}` : "Duración por definir",
+          pack.includesVideoEditing ? "Edición de vídeo incluida" : "Sin edición de vídeo"
+        ].join(" · ");
+      };
+      const summaryPrice = make("strong", "", formatEuro(pack.price));
+      updateSummaryMeta();
+      summary.append(summaryName, summaryMeta, summaryPrice);
+      details.append(summary);
       const form = make("div", "manager-form");
       field(form, "Nombre del pack", pack.name, (value) => {
         pack.name = value;
-        details.querySelector("summary").textContent = value || `Pack ${index + 1}`;
+        summaryName.textContent = value || `Pack ${index + 1}`;
+        if (overviewCards.has(pack.id)) overviewCards.get(pack.id).name.textContent = value || "Pack";
       });
-      priceField(form, "Precio orientativo (€)", pack.price, (value) => { pack.price = value; });
+      priceField(form, "Precio base orientativo (€)", pack.price, (value) => {
+        pack.price = value;
+        summaryPrice.textContent = formatEuro(value);
+        if (overviewCards.has(pack.id)) overviewCards.get(pack.id).price.textContent = formatEuro(value);
+      });
       field(form, "Descripción", pack.description, (value) => { pack.description = value; }, { multiline: true });
+      field(form, "Duración de cobertura incluida", pack.duration, (value) => {
+        pack.duration = value;
+        updateSummaryMeta();
+      }, { placeholder: "Ej.: hasta 3 horas; vacío si se acuerda" });
+      checkboxField(form, "Incluye edición de vídeo", pack.includesVideoEditing, (value) => {
+        pack.includesVideoEditing = value;
+        updateSummaryMeta();
+      });
       field(form, "Qué incluye (un elemento por línea)", (pack.includes || []).join("\n"), (value) => {
         pack.includes = value.split("\n").map((line) => line.trim()).filter(Boolean);
       }, { multiline: true });
+      const removePackage = make("button", "admin-btn danger", "Eliminar pack");
+      removePackage.type = "button";
+      removePackage.addEventListener("click", () => {
+        if (!confirm(`¿Eliminar el pack «${pack.name || `Pack ${index + 1}`}»?`)) return;
+        content.pricing.packages.splice(index, 1);
+        render();
+      });
+      form.append(removePackage);
       details.append(form);
       section.append(details);
     });
@@ -231,14 +300,22 @@
 
     content.pricing.addOns.forEach((item, index) => {
       const details = make("details", "manager-item");
-      details.append(make("summary", "", item.name || `Concepto ${index + 1}`));
+      const summary = make("summary", "pricing-admin-summary");
+      const summaryName = make("span", "", item.name || `Concepto ${index + 1}`);
+      const summaryPrice = make("strong", "", formatEuro(item.price));
+      summary.append(summaryName, summaryPrice);
+      details.append(summary);
       const form = make("div", "manager-form");
       field(form, "Nombre", item.name, (value) => {
         item.name = value;
-        details.querySelector("summary").textContent = value || `Concepto ${index + 1}`;
+        summaryName.textContent = value || `Concepto ${index + 1}`;
       });
-      field(form, "Unidad (por hora, por servicio…)", item.unit, (value) => { item.unit = value; });
-      priceField(form, "Precio por unidad (€)", item.price, (value) => { item.price = value; });
+      field(form, "Unidad (por hora, por servicio…)", item.unit, (value) => { item.unit = value; }, { placeholder: "por hora, por servicio, por día, por km…" });
+      priceField(form, "Precio por unidad (€)", item.price, (value) => {
+        item.price = value;
+        summaryPrice.textContent = formatEuro(value);
+      });
+      field(form, "Descripción o condiciones", item.description, (value) => { item.description = value; }, { multiline: true });
       const remove = make("button", "admin-btn danger", "Quitar concepto");
       remove.type = "button";
       remove.addEventListener("click", () => {
@@ -257,6 +334,7 @@
     root.replaceChildren();
 
     const hero = make("section", "admin-card manager-section");
+    hero.id = "manager-home";
     hero.append(make("h2", "", "Portada"));
     field(hero, "Texto superior", content.hero.eyebrow, (value) => { content.hero.eyebrow = value; });
     field(hero, "Título principal", content.hero.title, (value) => { content.hero.title = value; }, { multiline: true });
@@ -264,6 +342,7 @@
     root.append(hero);
 
     const app = make("section", "admin-card manager-section");
+    app.id = "manager-app";
     app.append(make("h2", "", "CasoTransfer"));
     field(app, "Nombre de la app", content.app.name, (value) => { content.app.name = value; });
     field(app, "Estado visible", content.app.status, (value) => { content.app.status = value; });
@@ -301,6 +380,7 @@
     root.append(app);
 
     const sectionText = make("section", "admin-card manager-section");
+    sectionText.id = "manager-copy";
     sectionText.append(make("h2", "", "Títulos y textos de secciones"));
     [
       ["collaborationsTitle", "Título de colaboraciones"],
@@ -338,6 +418,7 @@
     renderPricing();
 
     const contact = make("section", "admin-card manager-section");
+    contact.id = "manager-contact";
     contact.append(make("h2", "", "Contacto"));
     field(contact, "Título", content.contact.heading, (value) => { content.contact.heading = value; });
     field(contact, "Texto", content.contact.description, (value) => { content.contact.description = value; }, { multiline: true });
