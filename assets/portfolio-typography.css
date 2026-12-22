@@ -1,0 +1,53 @@
+.portfolio-home {
+  font-family: "Montserrat", Inter, ui-sans-serif, sans-serif;
+}
+
+.portfolio-home .hero h1 {
+  max-width: 900px;
+  font-family: "Montserrat", Inter, ui-sans-serif, sans-serif;
+  font-size: clamp(42px, 6.2vw, 82px);
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1.04;
+}
+
+.portfolio-home .section-head h2 {
+  font-family: "Montserrat", Inter, ui-sans-serif, sans-serif;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 700;
+  letter-spacing: -.04em;
+  line-height: 1.15;
+}
+
+.portfolio-home #about .section-head h2 {
+  color: var(--green);
+}
+
+.portfolio-home #about .story {
+  max-width: 780px;
+  color: #dce3de;
+  font-family: "Montserrat", Inter, ui-sans-serif, sans-serif;
+  font-size: clamp(16px, 1.2vw, 18px);
+  font-weight: 400;
+  line-height: 1.85;
+}
+
+.portfolio-home #about .story p {
+  color: inherit;
+}
+
+.portfolio-home #about .story strong {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.portfolio-home #about .section-head .eyebrow {
+  color: var(--green);
+}
+
+@media (max-width: 600px) {
+  .portfolio-home #about .story {
+    font-size: 16px;
+    line-height: 1.8;
+  }
+}
