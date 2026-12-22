@@ -153,6 +153,158 @@
   background: radial-gradient(ellipse at 12% 35%, rgba(24, 182, 106, .065), transparent 36rem);
 }
 
+.portfolio-home #about .about-grid {
+  grid-template-columns: minmax(260px, .75fr) minmax(0, 1.25fr);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: center;
+}
+
+.portfolio-home #about .portrait {
+  aspect-ratio: 4 / 5;
+  border: 1px solid rgba(146, 210, 165, .28);
+  border-radius: 26px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .34), 0 0 0 8px rgba(24, 182, 106, .035);
+}
+
+.portfolio-home #about .about-lead {
+  max-width: 760px;
+  margin: 0;
+  color: #eef5f0;
+  font-size: clamp(20px, 2.4vw, 31px);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.48;
+}
+
+.portfolio-home #about .about-focus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.portfolio-home #about .about-focus li {
+  padding: 7px 12px;
+  border: 1px solid rgba(137, 201, 157, .2);
+  border-radius: 999px;
+  background: rgba(15, 29, 19, .74);
+  color: #c4d5ca;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.portfolio-home #about .about-story-details {
+  overflow: hidden;
+  border: 1px solid rgba(133, 195, 151, .2);
+  border-radius: 17px;
+  background: linear-gradient(145deg, rgba(17, 26, 19, .86), rgba(11, 16, 12, .92));
+}
+
+.portfolio-home #about .about-story-details summary {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  color: #edf5ef;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.portfolio-home #about .about-story-details summary::-webkit-details-marker { display: none; }
+
+.portfolio-home #about .about-story-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: #69d798;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.portfolio-home #about .about-story-toggle::after {
+  content: "+";
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px solid rgba(82, 202, 130, .4);
+  border-radius: 50%;
+  font-size: 18px;
+  line-height: 1;
+  transition: transform .2s ease, background .2s ease;
+}
+
+.portfolio-home #about .about-story-details[open] .about-story-toggle::after {
+  transform: rotate(45deg);
+  background: rgba(24, 182, 106, .12);
+}
+
+.portfolio-home #about .about-story-details summary:focus-visible {
+  outline: 2px solid #35cf7e;
+  outline-offset: -4px;
+}
+
+.portfolio-home #about .about-timeline {
+  display: grid;
+  gap: 0;
+  padding: 4px 20px 20px 23px;
+  border-top: 1px solid rgba(133, 195, 151, .13);
+}
+
+.portfolio-home #about .about-milestone {
+  position: relative;
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  gap: 14px;
+  padding: 19px 0 6px;
+}
+
+.portfolio-home #about .about-milestone:not(:last-child)::before {
+  position: absolute;
+  top: 31px;
+  bottom: -16px;
+  left: 5px;
+  width: 1px;
+  background: linear-gradient(rgba(54, 194, 113, .45), rgba(54, 194, 113, .08));
+  content: "";
+}
+
+.portfolio-home #about .about-milestone-marker {
+  z-index: 1;
+  width: 11px;
+  height: 11px;
+  margin-top: 5px;
+  border: 2px solid #55d28b;
+  border-radius: 50%;
+  background: #101812;
+  box-shadow: 0 0 15px rgba(42, 205, 115, .18);
+}
+
+.portfolio-home #about .about-milestone h3 {
+  margin: 0 0 6px;
+  color: #d8f1e0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .035em;
+}
+
+.portfolio-home #about .about-milestone p {
+  margin: 0;
+  color: #adbbb1;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
 .portfolio-home #colaboraciones {
   border-top: 1px solid rgba(115, 185, 143, .08);
   background: linear-gradient(180deg, rgba(14, 20, 16, .55), transparent 70%);
@@ -295,6 +447,12 @@
   .portfolio-home .hero h1 { font-size: clamp(40px, 12vw, 54px); }
   .portfolio-home .section-head h2 { font-size: clamp(30px, 9vw, 40px); }
   .portfolio-home .pricing-summary { padding: 20px; }
+  .portfolio-home #about .about-grid { grid-template-columns: 1fr; gap: 28px; }
+  .portfolio-home #about .about-grid > div:first-child { max-width: 320px; }
+  .portfolio-home #about .about-lead { font-size: 21px; line-height: 1.55; }
+  .portfolio-home #about .about-focus { margin: 18px 0 22px; }
+  .portfolio-home #about .about-story-details summary { padding-inline: 14px; }
+  .portfolio-home #about .about-timeline { padding-inline: 15px; }
   .portfolio-home .service,
   .portfolio-home .service img,
   .portfolio-home .service video { min-height: 280px; }
