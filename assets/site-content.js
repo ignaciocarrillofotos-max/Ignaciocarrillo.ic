@@ -59,6 +59,38 @@
         { id: "instagram", label: "Instagram", value: "@ignaciocarrillo.ic", href: "https://instagram.com/ignaciocarrillo.ic" },
         { id: "whatsapp", label: "WhatsApp", value: "Escribirme por WhatsApp", href: "https://wa.me/34614532168" }
       ]
+    },
+    pricing: {
+      corporateBasePrice: null,
+      packages: [
+        {
+          id: "little",
+          name: "Little Pack",
+          price: 160,
+          description: "Ideal para momentos sencillos",
+          includes: ["Evento pequeño", "Fotografía sencilla", "Fotos verticales y horizontales", "Formato JPG", "Cámara Sony a6400 profesional", "Un fotógrafo", "Entrega en 48 h hábiles por WeTransfer"]
+        },
+        {
+          id: "half",
+          name: "Half Pack",
+          price: 240,
+          description: "El equilibrio perfecto",
+          includes: ["Evento entero", "Fotografía y videografía", "Formato vertical y horizontal", "Edición de un vídeo de hasta 1 minuto", "Formatos JPG, RAW y MP4", "Sony a6400 y DJI Mini 3", "Un fotógrafo", "Entrega en 72 h por WeTransfer"]
+        },
+        {
+          id: "marathon",
+          name: "Marathon Pack",
+          price: 520,
+          description: "La experiencia completa",
+          includes: ["Evento entero", "Fotografía y videografía", "Formato vertical y horizontal", "Formatos JPG, RAW y MP4", "Sony a6400 y DJI Mini 3", "Uno o dos fotógrafos", "Edición de fotos y vídeos", "Entrega en 1-2 semanas"]
+        }
+      ],
+      addOns: [
+        { id: "editing", name: "Edición adicional", unit: "por hora", price: null },
+        { id: "travel", name: "Desplazamiento", unit: "por servicio", price: null },
+        { id: "equipment", name: "Material o alquiler de equipo", unit: "según necesidad", price: null },
+        { id: "other", name: "Otro extra", unit: "por concepto", price: null }
+      ]
     }
   };
   const objectUrls = new Map();
@@ -100,7 +132,13 @@
         collaborations: Array.isArray(saved.collaborations) ? saved.collaborations : defaults.collaborations,
         galleries: Array.isArray(saved.galleries) ? saved.galleries : defaults.galleries,
         services: Array.isArray(saved.services) ? saved.services : defaults.services,
-        contact: { ...defaults.contact, ...saved.contact, methods: Array.isArray(saved.contact?.methods) ? saved.contact.methods : defaults.contact.methods }
+        contact: { ...defaults.contact, ...saved.contact, methods: Array.isArray(saved.contact?.methods) ? saved.contact.methods : defaults.contact.methods },
+        pricing: {
+          ...defaults.pricing,
+          ...saved.pricing,
+          packages: Array.isArray(saved.pricing?.packages) ? saved.pricing.packages : defaults.pricing.packages,
+          addOns: Array.isArray(saved.pricing?.addOns) ? saved.pricing.addOns : defaults.pricing.addOns
+        }
       };
     } catch (error) {
       return structuredClone(defaults);
