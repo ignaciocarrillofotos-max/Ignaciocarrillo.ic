@@ -50,6 +50,27 @@
     parent.append(wrapper);
   }
 
+  function priceField(parent, label, value, onChange) {
+    const wrapper = make("label", "admin-field");
+    wrapper.append(make("span", "", label));
+    const input = make("input");
+    input.type = "number";
+    input.min = "0";
+    input.step = "0.01";
+    input.value = value ?? "";
+    input.placeholder = "Dejar vacío para «A consultar»";
+    input.addEventListener("input", () => {
+      if (!input.value.trim()) {
+        onChange(null);
+        return;
+      }
+      const amount = Number(input.value);
+      if (Number.isFinite(amount) && amount >= 0) onChange(amount);
+    });
+    wrapper.append(input);
+    parent.append(wrapper);
+  }
+
   function makeId(prefix) {
     return `${prefix}-${crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36)}`;
   }
@@ -171,6 +192,67 @@
     root.append(section);
   }
 
+  function renderPricing() {
+    const section = make("section", "admin-card manager-section");
+    section.append(make("h2", "", "Precios y presupuestos"));
+    section.append(make("p", "admin-hint", "Edita los precios de los packs y las partidas adicionales. Deja un importe vacío cuando quieras que se indique «A consultar». Guarda los cambios y usa la vista previa; para publicarlos, exporta la copia y despliega los cambios del portfolio."));
+
+    content.pricing.packages.forEach((pack, index) => {
+      const details = make("details", "manager-item");
+      details.append(make("summary", "", pack.name || `Pack ${index + 1}`));
+      const form = make("div", "manager-form");
+      field(form, "Nombre del pack", pack.name, (value) => {
+        pack.name = value;
+        details.querySelector("summary").textContent = value || `Pack ${index + 1}`;
+      });
+      priceField(form, "Precio orientativo (€)", pack.price, (value) => { pack.price = value; });
+      field(form, "Descripción", pack.description, (value) => { pack.description = value; }, { multiline: true });
+      field(form, "Qué incluye (un elemento por línea)", (pack.includes || []).join("\n"), (value) => {
+        pack.includes = value.split("\n").map((line) => line.trim()).filter(Boolean);
+      }, { multiline: true });
+      details.append(form);
+      section.append(details);
+    });
+
+    priceField(section, "Tarifa base para vídeo corporativo (€)", content.pricing.corporateBasePrice, (value) => {
+      content.pricing.corporateBasePrice = value;
+    });
+
+    const addOnsHeader = make("div", "manager-title");
+    addOnsHeader.append(make("h3", "", "Edición, desplazamiento y otros conceptos"));
+    const add = make("button", "admin-btn primary", "Añadir concepto");
+    add.type = "button";
+    add.addEventListener("click", () => {
+      content.pricing.addOns.push({ id: makeId("pricing"), name: "Nuevo concepto", unit: "por servicio", price: null });
+      render();
+    });
+    addOnsHeader.append(add);
+    section.append(addOnsHeader);
+
+    content.pricing.addOns.forEach((item, index) => {
+      const details = make("details", "manager-item");
+      details.append(make("summary", "", item.name || `Concepto ${index + 1}`));
+      const form = make("div", "manager-form");
+      field(form, "Nombre", item.name, (value) => {
+        item.name = value;
+        details.querySelector("summary").textContent = value || `Concepto ${index + 1}`;
+      });
+      field(form, "Unidad (por hora, por servicio…)", item.unit, (value) => { item.unit = value; });
+      priceField(form, "Precio por unidad (€)", item.price, (value) => { item.price = value; });
+      const remove = make("button", "admin-btn danger", "Quitar concepto");
+      remove.type = "button";
+      remove.addEventListener("click", () => {
+        content.pricing.addOns.splice(index, 1);
+        render();
+      });
+      form.append(remove);
+      details.append(form);
+      section.append(details);
+    });
+
+    root.append(section);
+  }
+
   function render() {
     root.replaceChildren();
 
@@ -252,6 +334,8 @@
       ["type", "Tipo de archivo", { options: [["image", "Imagen"], ["video", "Vídeo"]] }],
       ["media", "Foto o vídeo", { upload: true, accept: "image/*,video/*" }]
     ], () => ({ id: makeId("service"), name: "Nuevo servicio", description: "", type: "image", media: "" }));
+
+    renderPricing();
 
     const contact = make("section", "admin-card manager-section");
     contact.append(make("h2", "", "Contacto"));

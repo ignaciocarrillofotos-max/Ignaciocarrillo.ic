@@ -147,6 +147,45 @@ section{padding:84px 0}
 @media(max-width:600px){.app-promo{padding:60px 0}.app-copy h2{font-size:clamp(40px,11vw,56px)}.app-description{margin-top:17px!important}.app-actions{margin-top:21px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media(max-width:600px){.case-objectives{grid-template-columns:1fr}.case-status-card{padding:22px}.case-outro{padding:50px 0}.case-outro .container{align-items:flex-start;flex-direction:column}}
+.pricing-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(270px,.8fr);gap:18px;align-items:start}
+.pricing-form,.pricing-summary{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:clamp(18px,3vw,30px)}
+.pricing-form{display:grid;gap:22px}
+.pricing-field{display:grid;gap:8px;color:var(--text);font-size:13px;font-weight:600}
+.pricing-field select,.pricing-field textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#0b100d;color:var(--text);padding:13px 14px;font:inherit}
+.pricing-field textarea{resize:vertical;min-height:84px}
+.pricing-field select:focus-visible,.pricing-field textarea:focus-visible,.pricing-quantity:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.pricing-subheading{margin:0 0 12px;font-size:15px}
+.pricing-packages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pricing-package{display:flex;gap:10px;align-items:flex-start;min-height:124px;padding:15px;border:1px solid var(--line);border-radius:12px;background:#0b100d;cursor:pointer;transition:border-color .2s,transform .2s}
+.pricing-package:hover,.pricing-package.is-selected{border-color:var(--green);transform:translateY(-2px)}
+.pricing-package input,.pricing-addon input[type=checkbox]{accent-color:var(--green);margin:3px 0 0}
+.pricing-package-copy{display:grid;gap:8px}
+.pricing-package-copy>span{font-size:12px;color:var(--muted);line-height:1.5}
+.pricing-package-price{color:var(--green);font-size:15px}
+.pricing-addons{display:grid;gap:8px}
+.pricing-addon{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px;border:1px solid var(--line);border-radius:10px;background:#0b100d;cursor:pointer}
+.pricing-addon.is-selected{border-color:rgba(24,182,106,.7)}
+.pricing-addon-copy{display:grid;gap:4px}
+.pricing-addon-copy small{color:var(--muted);font-size:11px}
+.pricing-addon-copy b{color:var(--green);font-size:12px}
+.pricing-quantity{width:65px;border:1px solid var(--line);border-radius:7px;background:#080a09;color:var(--text);padding:8px}
+.pricing-summary{position:sticky;top:24px}
+.pricing-summary h3{margin:8px 0 20px;font-size:23px}
+.pricing-breakdown{display:grid;gap:0;list-style:none;padding:0;margin:0}
+.pricing-breakdown li{display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid var(--line);font-size:12px}
+.pricing-breakdown li span{color:var(--muted)}
+.pricing-breakdown li strong{text-align:right}
+.pricing-total{display:grid;gap:8px;margin:20px 0;font-size:12px;color:var(--muted)}
+.pricing-total strong{font-size:20px;line-height:1.35;color:var(--text)}
+.pricing-contact{display:flex;justify-content:center;text-align:center}
+.pricing-note,.pricing-custom-note{color:var(--muted);font-size:12px;line-height:1.7}
+.pricing-note{margin:15px 0 0}
+.pricing-custom-note{margin:0}
+.pricing-includes{padding:12px 14px;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:12px}
+.pricing-includes summary{color:var(--text);font-weight:600;cursor:pointer}
+.pricing-includes ul{display:grid;gap:7px;margin:12px 0 0;padding-left:20px}
+@media(max-width:950px){.pricing-layout{grid-template-columns:1fr}.pricing-summary{position:static}.pricing-packages{grid-template-columns:1fr}}
+@media(max-width:600px){.pricing-addon{grid-template-columns:18px minmax(0,1fr)}.pricing-quantity{grid-column:2;width:100%}.pricing-form,.pricing-summary{padding:18px}}
 
 .skip-link{position:fixed;left:12px;top:-80px;z-index:200;padding:10px 14px;background:#fff;color:#081009;font-weight:800;transition:top .2s}
 .skip-link:focus{top:12px}
