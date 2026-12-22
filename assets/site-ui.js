@@ -1,4 +1,21 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const normalizePath = (path) => {
+    const withoutIndex = path.replace(/index\.html$/i, "");
+    return withoutIndex.endsWith("/") ? withoutIndex : `${withoutIndex}/`;
+  };
+  const currentPath = normalizePath(window.location.pathname);
+
+  document.querySelectorAll(".navlinks a[href]").forEach((link) => {
+    const destination = new URL(link.href, window.location.href);
+    if (
+      destination.origin === window.location.origin &&
+      !destination.hash &&
+      normalizePath(destination.pathname) === currentPath
+    ) {
+      link.hidden = true;
+    }
+  });
+
   document.querySelectorAll(".menu-toggle").forEach((button) => {
     const nav = button.parentElement.querySelector(".navlinks");
     if (!nav) return;
